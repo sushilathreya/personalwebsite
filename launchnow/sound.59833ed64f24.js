@@ -1,9 +1,20 @@
-// Original procedural SFX: no samples, downloads or third-party audio licenses.
+// Original UI/submit/prize cues, plus game-specific composites of the user’s Pixabay SFX.
+// See assets/sfx/CREDITS.md for sources, licenses and edits.
 // One lazily unlocked context; every source has a bounded lifetime and cleanup.
-export function createSoundEffects({createContext=()=>new (globalThis.AudioContext||globalThis.webkitAudioContext)({latencyHint:'interactive'}),storage,isVisible=()=>!globalThis.document?.hidden}={}){
+const sampleURLs={
+  wind:new URL('./assets/sfx/wind.59833ed64f24.mp3',import.meta.url),gust:new URL('./assets/sfx/gust.59833ed64f24.mp3',import.meta.url),
+  tension:new URL('./assets/sfx/tension.59833ed64f24.mp3',import.meta.url),release:new URL('./assets/sfx/release.59833ed64f24.mp3',import.meta.url),
+  whoosh:new URL('./assets/sfx/whoosh.59833ed64f24.mp3',import.meta.url),landing:new URL('./assets/sfx/landing.59833ed64f24.mp3',import.meta.url),
+  splat:new URL('./assets/sfx/splat.59833ed64f24.mp3',import.meta.url),oof:new URL('./assets/sfx/oof.59833ed64f24.mp3',import.meta.url),sputter:new URL('./assets/sfx/sputter.59833ed64f24.mp3',import.meta.url)
+};
+async function loadAudioSample(url,context){
+  const response=await fetch(url);if(!response.ok)throw new Error('Sound unavailable');
+  return context.decodeAudioData(await response.arrayBuffer());
+}
+export function createSoundEffects({createContext=()=>new (globalThis.AudioContext||globalThis.webkitAudioContext)({latencyHint:'interactive'}),loadSample=loadAudioSample,storage,isVisible=()=>!globalThis.document?.hidden}={}){
   const preference='launcher-sound-muted';
-  let muted=false,context,master,noiseBuffer,flight;
-  const voices=new Set();
+  let muted=false,context,master,noiseBuffer,flight,loading;
+  const voices=new Set(),samples=new Map();
   try{storage??=globalThis.localStorage;muted=storage?.getItem(preference)==='true';}catch{}
   function unlock(){
     if(muted||!isVisible())return false;
@@ -19,8 +30,15 @@ export function createSoundEffects({createContext=()=>new (globalThis.AudioConte
         for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
       }
       if(context.state==='suspended')context.resume().catch(()=>{});
+      void preload();
       return true;
     }catch{return false;}
+  }
+  function preload(){
+    if(!context)return Promise.resolve();
+    return loading??=Promise.allSettled(Object.entries(sampleURLs).map(async([name,url])=>{
+      const buffer=await loadSample(url,context);if(buffer)samples.set(name,buffer);
+    }));
   }
   function voice(duration,delay=0){
     const start=context.currentTime+delay,bus=context.createGain(),nodes=[],sources=[];
@@ -65,48 +83,66 @@ export function createSoundEffects({createContext=()=>new (globalThis.AudioConte
     filter.frequency.setValueAtTime(from,v.start);filter.frequency.exponentialRampToValueAtTime(to,v.start+duration);
     envelope(gain,v.start,duration,volume,.025);v.add(source,filter,gain);
   }
+  function sample(name,volume,{rate=1,delay=0,loop=false,filterHz=14000}={}){
+    const buffer=samples.get(name);if(!buffer)return null;
+    const duration=loop?12:buffer.duration/rate;
+    const v=voice(duration+.015,delay),source=context.createBufferSource(),gain=context.createGain(),filter=context.createBiquadFilter();
+    source.buffer=buffer;source.playbackRate.value=rate;source.loop=loop;
+    filter.type='lowpass';filter.frequency.value=filterHz;
+    if(loop)gain.gain.setValueAtTime(volume,v.start);
+    else{
+      gain.gain.setValueAtTime(.0001,v.start);gain.gain.linearRampToValueAtTime(volume,v.start+.012);
+      const fade=Math.min(.06,duration/3);gain.gain.setValueAtTime(volume,v.start+Math.max(.012,duration-fade));gain.gain.linearRampToValueAtTime(.0001,v.start+duration);
+    }
+    v.add(source,filter,gain);return {voice:v,source,gain,filter};
+  }
   function play(fn){if(!muted&&context&&isVisible())try{fn();}catch{stopAll();}}
-  function stopFlight(){if(flight){flight.voice.release(.06);flight=null;}}
+  function stopFlight(){if(flight){flight.voice.release(.06);for(const effect of flight.effects)effect.voice.release(.06);flight=null;}}
   function stopAll(){flight=null;for(const v of voices)v.release();}
   function setMuted(value){
     muted=Boolean(value);if(muted)stopAll();
     try{storage?.setItem(preference,String(muted));}catch{}
     return muted;
   }
-  function beginFlight(multiplier,tier){
-    const v=voice(12),source=context.createBufferSource(),filter=context.createBiquadFilter(),air=context.createGain();
-    source.buffer=noiseBuffer;source.loop=true;
-    filter.type='bandpass';filter.Q.value=.55;
-    air.gain.value=0;v.add(source,filter,air);
-    const osc=context.createOscillator(),hum=context.createGain();
-    osc.type=multiplier>=4?'triangle':'sine';hum.gain.value=0;v.add(osc,hum);
-    flight={voice:v,filter,air,osc,hum,multiplier,tier};
+  function beginFlight(multiplier,tier,progress){
+    const wind=sample('wind',.001,{loop:true,rate:multiplier>=4?.7:1,filterHz:5000});
+    if(wind)flight={voice:wind.voice,filter:wind.filter,air:wind.gain};
+    else{
+      // Quiet fallback if audio files are unavailable, without the old oscillator whistle.
+      const v=voice(12),source=context.createBufferSource(),filter=context.createBiquadFilter(),air=context.createGain();
+      source.buffer=noiseBuffer;source.loop=true;filter.type='lowpass';filter.frequency.value=1800;air.gain.value=0;v.add(source,filter,air);
+      flight={voice:v,filter,air};
+    }
+    flight.accents=new Set([.08,.34,.66].filter(p=>p<progress-.02));
+    flight.effects=[];
   }
   return {
-    get muted(){return muted;},unlock,setMuted,stopAll,stopFlight,
+    get muted(){return muted;},unlock,preload,setMuted,stopAll,stopFlight,
     click(){play(()=>{tone(510,720,.065,.13);tone(960,690,.04,.035,{delay:.018});});},
     submit(){play(()=>{tone(392,523,.12,.17,{type:'triangle'});tone(784,880,.14,.10,{delay:.065});});},
     invalid(){play(()=>tone(260,190,.12,.11,{type:'triangle'}));},
-    windup(){play(()=>{tone(155,250,.27,.10,{type:'triangle'});tone(310,430,.23,.035,{delay:.04});});},
-    release(){play(()=>{tone(165,740,.11,.18,{type:'triangle'});tone(740,330,.19,.08,{delay:.09});puff(.22,.15,1200,380);});},
+    windup(){play(()=>{if(!sample('tension',.28,{rate:1}))tone(155,250,.27,.07,{type:'triangle'});});},
+    release(tier=2){play(()=>{if(tier===4){puff(.18,.08,800,280);return;}if(!sample(tier===3?'sputter':'release',tier===3?.32:.48,{rate:tier===3?.85:1.1}))puff(.22,.10,1200,380);});},
     // Follow actual animation progress instead of a prerecorded loop. Muting
     // kills the old voice; unmuting mid-flight picks up at the current position.
     fly(progress,multiplier,tier){play(()=>{
-      if(!flight)beginFlight(multiplier,tier);
+      if(!flight)beginFlight(multiplier,tier,progress);
       const f=flight,p=Math.max(0,Math.min(1,progress)),now=context.currentTime;
       const weak=tier>=3,flutter=weak?.25+.75*Math.max(0,Math.sin(p*60)):multiplier===3?.65+.35*Math.sin(p*95):1;
       const fade= Math.min(1,p*16+.15)*(1-.7*Math.max(0,(p-.85)/.15));
       const power=(tier===4?.28:tier===3?.55:1)*fade*flutter;
-      const airVolume=[0,.10,.19,.14,.15,.23][multiplier];
+      const airVolume=[0,.24,.4,.3,.42,.58][multiplier];
       f.air.gain.setTargetAtTime(airVolume*power,now,.025);
-      f.filter.frequency.setTargetAtTime((multiplier===5?650:950)+Math.sin(p*Math.PI)*1300,now,.04);
-      const pitch=multiplier>=4?(multiplier===5?74:105)+Math.sin(p*Math.PI)*55:470+Math.sin(p*Math.PI)*290-p*150;
-      f.osc.frequency.setTargetAtTime(pitch,now,.035);
-      f.hum.gain.setTargetAtTime((multiplier>=4?.13:.025)*power,now,.03);
+      f.filter.frequency.setTargetAtTime(2200+Math.sin(p*Math.PI)*4200,now,.05);
+      for(const threshold of [.08,.34,.66])if(p>=threshold&&!f.accents.has(threshold)){
+        f.accents.add(threshold);
+        const effect=tier<3?sample(multiplier>=4?'gust':'whoosh',multiplier>=4?.22:.26,{rate:multiplier>=4?.55+multiplier*.06:1+multiplier*.12}):tier===3&&threshold===.34?sample('sputter',.22,{rate:.85}):null;
+        if(effect)flight.effects.push(effect);
+      }
     });},
     land(tier){stopFlight();play(()=>{
-      if(tier===4){tone(130,42,.24,.28);puff(.18,.14,520,110);tone(310,85,.34,.09,{delay:.06,type:'triangle'});}
-      else{tone(160,65,.10,.15);puff(.08,.08,800,260);}
+      if(tier===4){sample('oof',.38,{rate:1.45});if(!sample('splat',.45,{rate:.9}))tone(130,42,.24,.22);}
+      else if(!sample('landing',.3,{rate:1.1}))tone(160,65,.10,.12);
     });},
     result(tier){play(()=>{
       if(tier===0){

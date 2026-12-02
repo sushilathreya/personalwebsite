@@ -1,11 +1,20 @@
-import {characterAppearance} from './character.d734952fc39d.js';
-import {createSoundEffects} from './sound.d734952fc39d.js';
-import {comparisonModel,modeledPercentile,bellCurveGeometry} from './comparison.d734952fc39d.js';
-import {getQuestionSet,getNextQuestionSet} from './question-sets.d734952fc39d.js';
-import {questions as standardQuestions, questionSetId as standardQuestionSetId, tierDistance, maximumRunDistance, resultsFor, bands, validateAllocation, boostImpact, flightDistance, routeMilestones, routeTracker} from './game.d734952fc39d.js';
-import {cupPosition, launchPhysics, loadedAngle, routeProgress, animationTiming, boostVisual} from './physics.d734952fc39d.js';
+import {keyboardLayout} from './keyboard.59833ed64f24.js';
+import {characterAppearance} from './character.59833ed64f24.js';
+import {createSoundEffects} from './sound.59833ed64f24.js';
+import {createAnalytics,newAnalyticsRun,answerProperties,puzzleDate} from './analytics.59833ed64f24.js';
+import {analyticsConfig} from './analytics-config.59833ed64f24.js';
+import {comparisonModel,modeledPercentile,bellCurveGeometry} from './comparison.59833ed64f24.js';
+import {getQuestionSet,getNextQuestionSet} from './question-sets.59833ed64f24.js';
+import {questions as standardQuestions, questionSetId as standardQuestionSetId, tierDistance, tierLabel, defaultAllocation, randomAllocation, maximumRunDistance, resultsFor, bands, validateAllocation, boostImpact, flightDistance, routeMilestones, routeTracker} from './game.59833ed64f24.js';
+import {cupPosition, launchPhysics, loadedAngle, routeProgress, animationTiming, boostVisual} from './physics.59833ed64f24.js';
 const $=id=>document.getElementById(id), fmt=n=>n===null?'—':n.toLocaleString('en-US');
 const sound=createSoundEffects();
+const analytics=createAnalytics({config:analyticsConfig});
+let analyticsRun=null;
+function analyticsContext(){
+  analytics.setContext({...analyticsRun||{puzzle_id:analyticsConfig.dailyPuzzleId||`testing-${rising?getQuestionSet(nextSetId).version:questionSetId}`,question_set_version:rising?getQuestionSet(nextSetId).version:questionSetId,play_date:puzzleDate(),variant},device_type:innerWidth<800?'mobile':'desktop'});
+}
+function track(event,properties={}){analyticsContext();analytics.capture(event,properties);}
 const audibleClicks=new WeakSet();
 function renderSoundToggle(){
   const button=$('sound-toggle');
@@ -16,6 +25,7 @@ function renderSoundToggle(){
 renderSoundToggle();
 $('sound-toggle').addEventListener('click',()=>{
   sound.setMuted(!sound.muted);renderSoundToggle();
+  track('sound_toggled',{muted:sound.muted});
   if(!sound.muted){sound.unlock();sound.click();}
 });
 // Unlock during the gesture, then pop after game handlers reset the scene so
@@ -51,13 +61,33 @@ if(rising)document.title='laaunch now';
 const QUESTION_MS=20000;
 let resumeRun=null, introHandle;
 let answers=[], selected=false, phase='lobby', animation;
-let started=false, allocation=[1,1,1,1,0], questionDeadline=0, deadlineIndex=-1, timerHandle;
+let started=false, allocation=defaultAllocation(), questionDeadline=0, deadlineIndex=-1, timerHandle;
 let sceneBase=0, cameraX=0, cameraY=0;
 let plopMood=false,appearanceKey='';
 let sceneWidth=480, sceneHeight=260, groundCamera=0;
+let viewportBaseline=innerHeight,viewportWidth=innerWidth,keyboardFrame;
+function syncKeyboardViewport(){
+  const viewport=window.visualViewport;
+  if(Math.abs(innerWidth-viewportWidth)>80){viewportBaseline=innerHeight;viewportWidth=innerWidth;}
+  const focused=phase==='guess'&&document.activeElement===$('guess');
+  if(!focused)viewportBaseline=Math.max(viewportBaseline,innerHeight,viewport?.height||0);
+  const layout=keyboardLayout({width:innerWidth,baselineHeight:viewportBaseline,visibleHeight:viewport?.height||innerHeight,offsetTop:viewport?.offsetTop||0,scale:viewport?.scale||1,focused});
+  document.body.classList.toggle('keyboard-open',layout.active);
+  document.documentElement.style.setProperty('--keyboard-top',`${layout.top}px`);
+  document.documentElement.style.setProperty('--keyboard-height',`${layout.height}px`);
+}
+function scheduleKeyboardViewport(){cancelAnimationFrame(keyboardFrame);keyboardFrame=requestAnimationFrame(syncKeyboardViewport);}
+document.addEventListener('focusin',scheduleKeyboardViewport);
+document.addEventListener('focusout',scheduleKeyboardViewport);
+window.visualViewport?.addEventListener('resize',scheduleKeyboardViewport);
+window.visualViewport?.addEventListener('scroll',scheduleKeyboardViewport);
+window.addEventListener('resize',scheduleKeyboardViewport);
+// Keep the input focused until submit handles the tap; otherwise iOS can
+// dismiss its keyboard and move this button between pointerdown and click.
+$('launch').addEventListener('pointerdown',e=>{if(document.body.classList.contains('keyboard-open'))e.preventDefault();});
 const runResults=()=>answers.length?resultsFor(answers,{mode,allocation,questions}):[];
 function loadSavedRun(){
-  answers=[];started=false;resumeRun=null;allocation=[1,1,1,1,0];questionDeadline=0;deadlineIndex=-1;
+  answers=[];started=false;resumeRun=null;allocation=defaultAllocation();questionDeadline=0;deadlineIndex=-1;analyticsRun=null;
   try {
     const saved=JSON.parse(localStorage.getItem(key));
     if(saved){
@@ -66,10 +96,12 @@ function loadSavedRun(){
       if(saved.started===true)resumeRun=JSON.parse(JSON.stringify(saved));
       questionDeadline=Number(saved.questionDeadline)||0;deadlineIndex=saved.deadlineIndex;
     }
-  }catch{answers=[];started=false;resumeRun=null;allocation=[1,1,1,1,0];}
+  }catch{answers=[];started=false;resumeRun=null;allocation=defaultAllocation();}
 }
 loadSavedRun();
-const save=()=>{try{localStorage.setItem(key,JSON.stringify({answers,started,allocation,questionDeadline,deadlineIndex}));}catch{}};
+// A new plan starts from the default; Resume restores its own saved plan.
+allocation=defaultAllocation();
+const save=()=>{try{localStorage.setItem(key,JSON.stringify({answers,started,allocation,questionDeadline,deadlineIndex,analyticsRun}));}catch{}};
 const total=()=>runResults().reduce((sum,r)=>sum+r.meters,0);
 const boostUsed=()=>answers.some(a=>a.boost);
 const show=(id,visible)=>{$(id).hidden=!visible;};
@@ -137,6 +169,11 @@ function stopTimer(){clearInterval(timerHandle);}
 function startTimer(){
   stopTimer();
   if(deadlineIndex!==answers.length||!questionDeadline){questionDeadline=Date.now()+QUESTION_MS;deadlineIndex=answers.length;save();}
+  if(analyticsRun&&!analyticsRun.shown.includes(answers.length)){
+    analyticsRun.shown.push(answers.length);
+    const q=questions[answers.length];
+    track('question_shown',{question_id:q.id,question_number:answers.length+1,difficulty:q.difficultyLabel||'mixed',max_distance_m:tierDistance(q),multiplier:mode==='pre-boost'?allocation[answers.length]+1:1,remaining_ms:Math.max(0,questionDeadline-Date.now())});save();
+  }
   function tick(){
     if(phase!=='guess')return;
     const seconds=Math.max(0,Math.ceil((questionDeadline-Date.now())/1000));
@@ -160,7 +197,7 @@ function lobby(){
   stopTimer();setPhase('lobby');show('lobby',true);show('play',false);show('finish',false);resetScene({start:true});
   $('lobby').querySelector('h1').innerHTML=rising?'The daily launch game':mode==='pre-boost'?'Plan your launch.':'Little guesses.<br>Big adventures.';
   show('mode-label',!rising);$('mode-label').textContent=mode==='pre-boost'?'EXPERIMENT · PRE-BOOST':'THE ORIGINAL · SINGLE BOOST';
-  $('lobby-copy').textContent=rising?'Launch from the North Pole to the Seychelles. Five questions, 20 seconds each.':mode==='pre-boost'?'Five hidden questions. 20 seconds each. Place your boosts before the first question.':'Five questions. 20 seconds each. One 2× boost to use when you feel confident.';
+  $('lobby-copy').textContent=rising?'Help bean escape the cold North Pole and get to the warm beach in Seychelles by answering 5 questions. The closer your answer, the further you travel.':mode==='pre-boost'?'Five hidden questions. 20 seconds each. Place your boosts before the first question.':'Five questions. 20 seconds each. One 2× boost to use when you feel confident.';
   show('allocation-panel',mode==='pre-boost');
   $('experiment-link').href=mode==='pre-boost'?'/':'/launcher/pre-boost';$('experiment-link').textContent=mode==='pre-boost'?'Play the original single-boost version ↗':'Try the pre-boost experiment ↗';
   $('difficulty-link').href=rising?'/launcher/pre-boost':'/launcher/rising-difficulty';
@@ -170,23 +207,26 @@ function lobby(){
   show('resume',Boolean(resumeRun));$('resume').textContent=resumeRun?.answers.length===questions.length?'View last result':'Resume game';
   renderAllocation();
 }
-$('allocations').addEventListener('click',e=>{const b=e.target.closest('button[data-question]');if(!b||started)return;const i=Number(b.dataset.question),change=Number(b.dataset.change),remaining=4-allocation.reduce((s,n)=>s+n,0);if(change<0&&allocation[i]>0)allocation[i]--;if(change>0&&remaining>0)allocation[i]++;renderAllocation();});
-$('resume').addEventListener('click',()=>{if(!resumeRun)return;answers=resumeRun.answers.map(a=>({...a}));allocation=[...resumeRun.allocation];questionDeadline=resumeRun.questionDeadline;deadlineIndex=resumeRun.deadlineIndex;started=true;resumeRun=null;render();});
+$('allocations').addEventListener('click',e=>{const b=e.target.closest('button[data-question]');if(!b||started)return;const i=Number(b.dataset.question),change=Number(b.dataset.change),remaining=4-allocation.reduce((s,n)=>s+n,0),previous=allocation[i]+1;if(change<0&&allocation[i]>0)allocation[i]--;if(change>0&&remaining>0)allocation[i]++;if(previous!==allocation[i]+1)track('boost_allocation_changed',{question_number:i+1,previous_multiplier:previous,multiplier:allocation[i]+1,allocation:allocation.map(n=>n+1)});renderAllocation();});
+$('randomise-boosts').addEventListener('click',()=>{if(started||phase!=='lobby')return;const previous=allocation.map(n=>n+1);allocation=randomAllocation(allocation);track('boosts_randomised',{previous_allocation:previous,allocation:allocation.map(n=>n+1)});renderAllocation();});
+$('resume').addEventListener('click',()=>{if(!resumeRun)return;answers=resumeRun.answers.map(a=>({...a}));allocation=[...resumeRun.allocation];questionDeadline=resumeRun.questionDeadline;deadlineIndex=resumeRun.deadlineIndex;analyticsRun=resumeRun.analyticsRun||{...newAnalyticsRun({version:questionSetId,dailyPuzzleId:analyticsConfig.dailyPuzzleId,variant}),legacy:true};started=true;resumeRun=null;track('game_resumed',{answered_count:answers.length,allocation:allocation.map(n=>n+1),legacy_run:Boolean(analyticsRun.legacy)});save();render();});
 $('start').addEventListener('click',()=>{
   if(phase!=='lobby'||(mode==='pre-boost'&&!validateAllocation(allocation)))return;
   if(rising){
     activateSet(nextSetId);nextSetId=getNextQuestionSet(activeSet.id).id;
     try{localStorage.setItem('launcher-set-choice',activeSet.id);localStorage.setItem('launcher-next-set',nextSetId);}catch{}
   }
-  resumeRun=null;started=true;answers=[];questionDeadline=0;deadlineIndex=-1;save();render();
+  analyticsRun=newAnalyticsRun({version:questionSetId,dailyPuzzleId:analyticsConfig.dailyPuzzleId,variant});
+  resumeRun=null;started=true;answers=[];questionDeadline=0;deadlineIndex=-1;
+  track('game_started',{allocation:allocation.map(n=>n+1),attempt_number:analytics.attempt(questionSetId)});save();render();
 });
 if(mode==='pre-boost')$('boost-rules').textContent='Before Play, assign 4 boost charges to the hidden questions. Each starts at 1×; each charge adds +1×. Boosts lock when you press Play.';
 if(rising){
   $('distance-rules').textContent='Closer answers travel farther; harder questions earn more distance. Boosts multiply your distance.';
   $('tier-rules').innerHTML='<p class="rules-label">Exact answers, before boosts</p><dl>'+questions.map((q,i)=>`<div><dt>Q${i+1} · ${q.difficultyLabel}</dt><dd>${fmt(tierDistance(q))} m</dd></div>`).join('')+'</dl>';
-  $('allocation-help').innerHTML='Assign <strong>4 boost charges</strong> before seeing the questions. Every question starts at 1×; each charge adds +1×. Distances beside difficulty are before boosts.';
+  $('allocation-help').innerHTML='You have <strong>4 boosts</strong> which you can assign before the game. Use them wisely.';
 }
-function setPhase(value){phase=value;document.body.dataset.phase=value;document.querySelector('.shell').inert=value==='flying';}
+function setPhase(value){phase=value;syncKeyboardViewport();document.body.dataset.phase=value;document.querySelector('.shell').inert=value==='flying';}
 function sizeScene(){
   const scale=innerWidth>=800?1.6:1.1;
   const previousGround=groundCamera;
@@ -324,25 +364,28 @@ async function submitGuess(timedOut){
   timedOut=timedOut||Date.now()>=questionDeadline;
   const q=questions[answers.length],raw=$('guess').value.trim();
   const valid=/^\d+$/.test(raw)&&Number.isSafeInteger(Number(raw))&&Number(raw)<=q.max;
-  if(!valid&&!timedOut){sound.invalid();$('input-error').textContent=`Enter a whole number from 0 to ${fmt(q.max)}.`;$('guess').setAttribute('aria-invalid','true');$('guess').focus();return;}
+  if(!valid&&!timedOut){track('answer_rejected',{question_id:q.id,question_number:answers.length+1,reason:raw?'invalid_number':'empty'});sound.invalid();$('input-error').textContent=`Enter a whole number from 0 to ${fmt(q.max)}.`;$('guess').setAttribute('aria-invalid','true');$('guess').focus();return;}
   const guess=timedOut?null:Number(raw), boost=!timedOut&&mode==='single'&&selected&&!boostUsed();
+  const responseTime=timedOut?QUESTION_MS:Math.min(QUESTION_MS,Math.max(0,QUESTION_MS-(questionDeadline-Date.now())));
   stopTimer();questionDeadline=0;deadlineIndex=-1;
   answers.push({guess,boost,timedOut});save();$('guess').blur();
   const result=runResults().at(-1);plopMood=timedOut;appearanceKey='';updateCharacter(total()-result.meters);
+  track(timedOut?'question_timed_out':'answer_submitted',answerProperties(q,result,answers.length-1,{responseTime,cumulativeDistance:total()}));
   if(!timedOut)sound.submit();
   $('reveal').querySelector('.answer-row').dataset.match=String(guess===q.answer);
   show('entry',false);show('reveal',true);$('your-answer').textContent=timedOut?'No answer':fmt(guess);$('actual-answer').textContent=fmt(q.answer);$('your-answer').closest('span').classList.toggle('missed',guess!==q.answer);$('launch').disabled=true;if(!timedOut){
     setPhase('flying');$('launch').textContent='Pulling back…';$('play').classList.add('launching');
-    await fly(result);
+    const flightStarted=performance.now();await fly(result);
+    track('landing_completed',{question_id:q.id,question_number:answers.length,multiplier:result.multiplier,distance_m:result.meters,cumulative_distance_m:total(),flight_duration_ms:Math.round(performance.now()-flightStarted),location:routeRegion(total())});
   }else{
     sound.timeout();
     $('stage').setAttribute('aria-label','Time’s up. No answer. Your mascot stays in the catapult.');
   }
   $('play').classList.remove('launching');setPhase('result');show('launch',false);show('next',true);show('result',true);show('distance-details',true);
   if(!timedOut)sound.result(result.tier);
-  $('verdict').textContent=result.name;$('result').dataset.tier=result.tier;show('achievement',result.tier===0);$('distance').textContent=fmt(result.meters);$('distance-note').textContent=timedOut?'Time’s up. No launch.':result.multiplier>1?`${fmt(result.baseMetres)} m · ${result.multiplier}× boost = ${fmt(result.meters)} m`:`${fmt(result.meters)} m · this launch`;
+  $('verdict').textContent=tierLabel(result);$('result').dataset.tier=result.tier;show('achievement',result.tier===0);$('distance').textContent=fmt(result.meters);$('distance-note').textContent=timedOut?'Time’s up. No launch.':result.multiplier>1?`${fmt(result.baseMetres)} m · ${result.multiplier}× boost = ${fmt(result.meters)} m`:`${fmt(result.meters)} m · this launch`;
   $('distance-details').querySelector(':scope > .small').textContent=mode==='pre-boost'?`${fmt(tierDistance(q))} m for an exact answer before boosts. Your ${result.multiplier}× multiplier applies to these distances.`:'Whole numbers only. Your 2× boost doubles this distance.';$('fact').textContent=q.fact;$('source').href=q.url;$('source').textContent=`${q.source} ↗`;
-  $('ranges').innerHTML=bands(q).map(b=>`<div class="range-row"><span><b>${b.name}</b><small>${b.ranges.map(([lo,hi])=>lo===hi?fmt(lo):`${fmt(lo)}–${fmt(hi)}`).join(' or ')}</small></span><strong>${fmt(b.metres)} m</strong></div>`).join('');
+  $('ranges').innerHTML=bands(q).map(b=>`<div class="range-row"><span><b>${tierLabel(b)}</b><small>${b.ranges.map(([lo,hi])=>lo===hi?fmt(lo):`${fmt(lo)}–${fmt(hi)}`).join(' or ')}</small></span><strong>${fmt(b.metres)} m</strong></div>`).join('');
   $('total').textContent=`${fmt(total())} m travelled`;$('next').focus({preventScroll:true});$('next').innerHTML=answers.length===5?'See my run <span>→</span>':'Next question <span>→</span>';$('footnote').textContent=mode==='pre-boost'?'Your pre-game boost plan is locked.':boost?'Your 2× boost is now used.':'Every metre moves you along the route.';
 }
 function fly(result){
@@ -382,7 +425,7 @@ function fly(result){
         $('arm').setAttribute('transform',`rotate(${angle} 83 133)`);setPose(cup.x,cup.y);
         $('stage-caption').textContent=time<swingStart?'Pulling back…':'Here goes…';
       } else {
-        if(!hasLanded&&$('mascot').dataset.motion!=='airborne'){$('mascot').dataset.motion='airborne';sound.release();}
+        if(!hasLanded&&$('mascot').dataset.motion!=='airborne'){$('mascot').dataset.motion='airborne';sound.release(result.tier);}
         const sinceRelease=time-flightStart, t=Math.min(sinceRelease,model.duration);
         const progress=t/model.duration;
         countDistance(progress);
@@ -457,7 +500,7 @@ function renderJourney(results){
       <div class="journey-leg">
         <div class="leg-distance"><span class="leg-base"><strong>${fmt(r.baseMetres)}</strong><span>/ ${fmt(tierDistance(q))} m</span></span><small>base distance</small><span class="leg-bonus${bonus?' has-bonus':''}">+${fmt(bonus)} m<small>${r.multiplier>1?'boost':'no boost'}</small></span></div>
         <span class="journey-line" aria-hidden="true"></span>
-        <details class="journey-question"><summary><span class="journey-question-top"><span>Question ${i+1}</span><span class="journey-vehicle" aria-label="${r.multiplier} times ${effect.name}" title="${effect.name}">${vehicleIcon(r.multiplier)}<b>${r.multiplier}×</b></span></span><span class="journey-question-text">${q.question}</span><span class="journey-tier">${r.name}<span class="journey-chevron" aria-hidden="true">⌄</span></span></summary><div class="journey-answer"><div><span>Your guess<strong>${fmt(r.guess)}</strong></span><span>Correct answer<strong>${fmt(q.answer)}</strong></span></div><a href="${q.url}" target="_blank" rel="noopener noreferrer">${q.source} ↗</a></div></details>
+        <details class="journey-question"><summary><span class="journey-question-top"><span>Question ${i+1}</span><span class="journey-vehicle" aria-label="${r.multiplier} times ${effect.name}" title="${effect.name}">${vehicleIcon(r.multiplier)}<b>${r.multiplier}×</b></span></span><span class="journey-question-text">${q.question}</span><span class="journey-tier">${tierLabel(r)}<span class="journey-chevron" aria-hidden="true">⌄</span></span></summary><div class="journey-answer"><div><span>Your guess<strong>${fmt(r.guess)}</strong></span><span>Correct answer<strong>${fmt(q.answer)}</strong></span></div><a href="${q.url}" target="_blank" rel="noopener noreferrer">${q.source} ↗</a></div></details>
       </div>
       <div class="journey-checkpoint${final?' journey-end':''}"><span class="checkpoint-dot" aria-hidden="true"></span><span><strong>${fmt(checkpoint)} m</strong>${showLocation?`<small>${location}</small>`:''}</span></div>
     </li>`;
@@ -470,21 +513,35 @@ function finish(){
   $('final-distance').textContent=fmt(total());$('finish-title').textContent=total()>=4000?'What a little legend.':total()>=2000?'A lovely little run.':'Still an adventure.';
   renderJourney(results);
   const impact=boostImpact(results);
+  if(analyticsRun&&!analyticsRun.completed){
+    track('results_viewed',{distance_m:impact.total,base_distance_m:impact.base,boost_distance_m:impact.bonus,allocation:allocation.map(n=>n+1),run_duration_ms:Math.max(0,Date.now()-analyticsRun.started_at),timeout_count:results.filter(r=>r.timedOut).length,exact_count:results.filter(r=>!r.timedOut&&r.tier===0).length,location:routeRegion(total()),legacy_run:Boolean(analyticsRun.legacy)});
+    analyticsRun.completed=true;save();
+  }
   $('boost-summary').innerHTML=`<span><strong>${fmt(impact.base)} m</strong> base</span><span class="total-boost"><strong>+${fmt(impact.bonus)} m</strong> boost</span>`;
   $('restart').className=rising?'primary':'text-button replay';
   $('share').innerHTML='Copy result <span aria-hidden="true">⧉</span>';window.scrollTo({top:0,behavior:'instant'});$('finish-title').focus({preventScroll:true});
 }
-$('restart').addEventListener('click',()=>{answers=[];started=false;resumeRun=null;questionDeadline=0;deadlineIndex=-1;save();render();window.scrollTo({top:0,behavior:'instant'});});
+$('restart').addEventListener('click',()=>{track('replay_requested');analyticsRun=null;answers=[];started=false;resumeRun=null;allocation=defaultAllocation();questionDeadline=0;deadlineIndex=-1;save();render();window.scrollTo({top:0,behavior:'instant'});});
 $('share').addEventListener('click',async()=>{
-  const symbols=['🎯','🟢','🟡','🟠','💨'];const text=`${rising?'laaunch now':`Launcher · ${mode==='pre-boost'?'pre-boost':'single boost'}`}\n${fmt(total())} m travelled · +${fmt(boostImpact(runResults()).bonus)} m from boosts\n${runResults().map((r,i)=>`${i+1}. ${symbols[r.tier]} ${fmt(r.meters)} m${r.multiplier>1?` · ${r.multiplier}×`:''}`).join('\n')}`;
+  const text=`${rising?'laaunch now':`Launcher · ${mode==='pre-boost'?'pre-boost':'single boost'}`}\n${fmt(total())} m\n\n${runResults().map(r=>r.timedOut?'⏱️':r.emoji).join('')}`;
   const sharedText=publicGame?`${text}\nhttps://www.sushilathreya.com/launchnow/`:text;
-  try{await navigator.clipboard.writeText(sharedText);$('share').textContent='Copied!';}catch{$('share-text')?.remove();const area=document.createElement('textarea');area.id='share-text';area.value=sharedText;area.readOnly=true;area.style.cssText='width:100%;margin-top:12px;height:160px';$('share').after(area);area.select();$('share').textContent='Select and copy your result below';}
+  try{await navigator.clipboard.writeText(sharedText);track('result_copied',{distance_m:total()});$('share').textContent='Copied!';}catch{track('result_copy_failed');$('share-text')?.remove();const area=document.createElement('textarea');area.id='share-text';area.value=sharedText;area.readOnly=true;area.style.cssText='width:100%;margin-top:12px;height:160px';$('share').after(area);area.select();$('share').textContent='Select and copy your result below';}
 });
-$('rules-button').addEventListener('click',()=>$('rules').showModal());for(const id of ['close-rules','got-it'])$(id).addEventListener('click',()=>$('rules').close());
+$('rules-button').addEventListener('click',()=>{track('rules_opened');$('rules').showModal();});for(const id of ['close-rules','got-it'])$(id).addEventListener('click',()=>$('rules').close());
 $('rules').addEventListener('click',e=>{if(e.target===$('rules')){const r=$('rules').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('rules').close();}});
 if(rising){
   document.querySelector('.wordmark').innerHTML=`laaunch now${vehicleIcon(1)}`;document.querySelector('.wordmark').setAttribute('aria-label','laaunch now home');
 }
 if(publicGame)document.querySelector('.wordmark').href='/launchnow/';
+const privacy=document.createElement('details');privacy.className='sound-credits';
+privacy.innerHTML='<summary>Game analytics</summary><p>We measure answers, boost choices and game progress using a random browser ID. No names, emails or session recordings are collected.</p><label class="analytics-choice"><input type="checkbox" id="analytics-enabled"> Allow game analytics</label>';
+$('got-it').before(privacy);$('analytics-enabled').checked=!analytics.optedOut;
+$('analytics-enabled').addEventListener('change',e=>{analytics.setEnabled(e.target.checked);e.target.checked=!analytics.optedOut;});
+track('game_opened',{device_type:innerWidth<800?'mobile':'desktop',referrer_host:(()=>{try{return document.referrer?new URL(document.referrer).hostname:'direct';}catch{return 'direct';}})()});
+document.addEventListener('visibilitychange',()=>{track('game_visibility_changed',{visible:!document.hidden,phase,answered_count:answers.length});if(document.hidden)void analytics.flush();});
+window.addEventListener('pagehide',()=>{track('game_left',{phase,answered_count:started?answers.length:0,distance_m:started?total():0});void analytics.flush();});
+window.addEventListener('online',()=>void analytics.flush());
+window.addEventListener('error',()=>track('game_error',{error_category:'javascript_error',phase}));
+window.addEventListener('unhandledrejection',()=>track('game_error',{error_category:'unhandled_rejection',phase}));
 sizeScene();
 render();

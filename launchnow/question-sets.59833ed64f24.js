@@ -1,9 +1,9 @@
-import {risingQuestions, risingQuestionSetId} from './game.ad098141d092.js';
+import {risingQuestions, risingQuestionSetId} from './game.59833ed64f24.js';
 
 const labels=['Easy','Moderate','Tricky','Hard','Obscure'];
-const rewards=[400,600,1000,1400,2000];
+const rewards=[800,900,1000,1100,1200];
 function makeSet(id,questions){
-  return {id,name:`Set ${id}`,version:`friends-v1-${id}`,questions:questions.map((q,i)=>({...q,difficulty:i+1,difficultyLabel:labels[i],exactMetres:rewards[i]}))};
+  return {id,name:`Set ${id}`,version:`friends-v2-${id}`,questions:questions.map((q,i)=>({...q,difficulty:i+1,difficultyLabel:labels[i],exactMetres:rewards[i]}))};
 }
 export const questionSets=[
   {...makeSet('1',risingQuestions),version:risingQuestionSetId},
@@ -30,3 +30,8 @@ export const questionSets=[
   ])
 ];
 export function getQuestionSet(id){return questionSets.find(set=>set.id===id)||questionSets[0];}
+
+export function getNextQuestionSet(id){
+  const current=getQuestionSet(id);
+  return questionSets[(questionSets.indexOf(current)+1)%questionSets.length];
+}
