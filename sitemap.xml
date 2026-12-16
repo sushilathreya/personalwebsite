@@ -2,18 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.sushilathreya.com/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.sushilathreya.com/portfolio</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.sushilathreya.com/juno-growth-project</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sushilathreya.com/rayls-growgami-project</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sushilathreya.com/email-quality-checklist-at-juno-project</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sushilathreya.com/ramp/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.sushilathreya.com/ai-instructions</loc>
     <lastmod>2026-07-22</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sushilathreya.com/contact</loc>
-    <lastmod>2026-07-22</lastmod>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.sushilathreya.com/blog</loc>
@@ -26,27 +46,22 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.sushilathreya.com/portfolio</loc>
-    <lastmod>2026-09-23</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sushilathreya.com/ramp/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://www.sushilathreya.com/flo-project</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.sushilathreya.com/temp</loc>
-    <lastmod>2026-09-23</lastmod>
+    <loc>https://www.sushilathreya.com/contact</loc>
+    <lastmod>2026-07-22</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.sushilathreya.com/email-quality-checklist-at-juno-project</loc>
-    <lastmod>2026-09-18</lastmod>
+    <loc>https://www.sushilathreya.com/rockrolling-project</loc>
+    <lastmod>2026-09-17</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.sushilathreya.com/personal-website-project</loc>
+    <loc>https://www.sushilathreya.com/studying-the-masters-project</loc>
     <lastmod>2026-09-17</lastmod>
     <priority>0.6</priority>
   </url>
@@ -61,8 +76,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.sushilathreya.com/studying-the-masters-project</loc>
+    <loc>https://www.sushilathreya.com/personal-website-project</loc>
     <lastmod>2026-09-17</lastmod>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.sushilathreya.com/temp</loc>
+    <lastmod>2026-09-23</lastmod>
+    <priority>0.5</priority>
   </url>
 </urlset>
