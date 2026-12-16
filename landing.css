@@ -118,7 +118,7 @@ button,
   aspect-ratio: 3 / 4;
   margin: 0;
   color: #1f2c36;
-  background: url("images/airmail-dossier-paper.png") center / 100% 100% no-repeat;
+  background: url("images/airmail-dossier-paper-home.jpg") center / 100% 100% no-repeat;
   filter: drop-shadow(0 16px 20px rgba(16, 64, 94, 0.28));
   transform: scale(0.08);
   transform-origin: var(--reveal-origin-x) var(--reveal-origin-y);

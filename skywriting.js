@@ -14,12 +14,13 @@ const storyToken = document.querySelector("#story-token");
 const contactToken = document.querySelector("#contact-token");
 const collectibleStatus = document.querySelector("#collectible-status");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const coinSounds = Array.from({ length: 4 }, () => {
+const collectiblesEnabled = false;
+const coinSounds = collectiblesEnabled ? Array.from({ length: 4 }, () => {
   const sound = new Audio("sounds/coin sound effect.mp3");
   sound.preload = "auto";
   sound.volume = 0.48;
   return sound;
-});
+}) : [];
 let coinSoundIndex = 0;
 
 function trackEvent(eventName, parameters = {}) {
@@ -941,7 +942,7 @@ function initializeThree() {
   raycaster = new THREE.Raycaster();
   pointer = new THREE.Vector2();
   plane = createPlane();
-  createCollectibles();
+  if (collectiblesEnabled) createCollectibles();
   buildSkywritingLayout();
 }
 
@@ -1096,7 +1097,7 @@ function render(now) {
   previousTime = now;
   updateIntro(now);
   updateFlight(delta);
-  updateCollectibles(now);
+  if (collectiblesEnabled) updateCollectibles(now);
 
   planeVisual.position.y = 0;
 
@@ -1211,20 +1212,22 @@ clearButton.addEventListener("click", () => {
   if (!isFlying) clearButton.classList.remove("is-visible");
 });
 
-storyCollapse.addEventListener("pointerdown", (event) => event.stopPropagation());
-contactCollapse.addEventListener("pointerdown", (event) => event.stopPropagation());
-storyCollapse.addEventListener("click", (event) => {
-  event.preventDefault();
-  event.stopPropagation();
-  collapseStoryReward();
-});
-contactCollapse.addEventListener("click", (event) => {
-  event.preventDefault();
-  event.stopPropagation();
-  collapseContactReward();
-});
-registerDraggableToken(storyToken, expandStoryReward, "airmail");
-registerDraggableToken(contactToken, expandContactReward, "contact");
+if (collectiblesEnabled) {
+  storyCollapse.addEventListener("pointerdown", (event) => event.stopPropagation());
+  contactCollapse.addEventListener("pointerdown", (event) => event.stopPropagation());
+  storyCollapse.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    collapseStoryReward();
+  });
+  contactCollapse.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    collapseContactReward();
+  });
+  registerDraggableToken(storyToken, expandStoryReward, "airmail");
+  registerDraggableToken(contactToken, expandContactReward, "contact");
+}
 
 function resize() {
   width = window.innerWidth;
@@ -1234,22 +1237,28 @@ function resize() {
   smokeCanvas.height = Math.round(height * pixelRatio);
   smokeContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-  renderer.setPixelRatio(pixelRatio);
-  renderer.setSize(width, height);
-  camera.left = -width / 2;
-  camera.right = width / 2;
-  camera.top = height / 2;
-  camera.bottom = -height / 2;
-  camera.updateProjectionMatrix();
-  buildSkywritingLayout();
-  positionCollectibles();
-  clampTokenPosition(storyToken);
-  clampTokenPosition(contactToken);
-  if (storyCard.classList.contains("is-visible") && tokenPositions.has(storyToken)) {
-    positionRewardFromToken(storyToken, storyCard);
+  if (renderer) {
+    renderer.setPixelRatio(pixelRatio);
+    renderer.setSize(width, height);
   }
-  if (contactReward.classList.contains("is-visible") && tokenPositions.has(contactToken)) {
-    positionRewardFromToken(contactToken, contactReward);
+  if (camera) {
+    camera.left = -width / 2;
+    camera.right = width / 2;
+    camera.top = height / 2;
+    camera.bottom = -height / 2;
+    camera.updateProjectionMatrix();
+  }
+  buildSkywritingLayout();
+  if (collectiblesEnabled) {
+    positionCollectibles();
+    clampTokenPosition(storyToken);
+    clampTokenPosition(contactToken);
+    if (storyCard.classList.contains("is-visible") && tokenPositions.has(storyToken)) {
+      positionRewardFromToken(storyToken, storyCard);
+    }
+    if (contactReward.classList.contains("is-visible") && tokenPositions.has(contactToken)) {
+      positionRewardFromToken(contactToken, contactReward);
+    }
   }
 }
 
