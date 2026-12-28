@@ -1,81 +1,707 @@
-<!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><meta name="theme-color" content="#fbfaf5"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2054%2050%22%20fill%3D%22none%22%20stroke%3D%22%23526d5b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2037%20L20%2018%20L31%2037Z%22%20fill%3D%22%23d1ab7a%22%2F%3E%3Cpath%20d%3D%22M7%2038H34%20M20%2020L39%2013%22%2F%3E%3Cpath%20d%3D%22M33%2011Q39%2010%2044%208Q44%2019%2036%2018Z%22%20fill%3D%22%23ead2a6%22%2F%3E%3C%2Fsvg%3E"><meta name="description" content="Five questions. Place your boosts, trust your gut, and launch across the world. Four rounds to play with friends."><link rel="canonical" href="https://www.sushilathreya.com/launchnow/"><title>laaunch now</title><link rel="stylesheet" href="./style.37c91c11232c.css"></head>
-<body data-phase="lobby"><div id="stage" class="stage" aria-label="Your mascot waits in a catapult" hidden>
-      <svg viewBox="0 0 480 260" role="img" aria-label="A little orange adventurer and a wooden catapult">
-        <defs><pattern id="grass-texture" width="90" height="50" patternUnits="userSpaceOnUse"><path d="M15 18 l2 -4 l2 4 M65 42 l2 -4 l2 4" fill="none" stroke="#9eaf80" stroke-width="1" opacity=".5"/></pattern></defs>
-        <rect id="sky" width="480" height="260" fill="#edf4f3"/>
-        <g id="cloud-layer"></g><g id="hill-layer"></g><g id="field-layer"></g>
-        <g id="world">
-        <rect id="terrain-ground" x="-10000" y="181" width="100000" height="20000" fill="#d8e2ba"/>
-        <rect id="terrain-texture" x="-10000" y="181" width="100000" height="20000" fill="url(#grass-texture)"/>
-        <path id="terrain-edge" d="M-10000 181 H90000" fill="none" stroke="#a7b98c" stroke-width="2"/>
-        <g id="landmark-layer"></g>        <path id="trajectory" d="" fill="none" stroke="#82987a" stroke-width="1.5" stroke-dasharray="3 6"/>
-<g id="launcher-rig">
-        <g stroke="#40553e" stroke-width="2.5" stroke-linejoin="round"><path class="rig-frame" d="M60 179 L83 130 L112 179 Z" fill="#d1a273"/><rect class="rig-base" x="54" y="175" width="67" height="7" rx="2" fill="#bf8959"/><g id="arm"><path d="M83 133 L145 100" stroke="#40553e" stroke-width="9"/><path d="M83 133 L145 100" stroke="#d9b17c" stroke-width="5"/><g transform="translate(145 100) rotate(165)"><path d="M0 0 V14" fill="none" stroke="#40553e" stroke-width="7"/><path d="M0 0 V14" fill="none" stroke="#d9b17c" stroke-width="3"/><path d="M-15 10 Q0 15 15 10 Q12 29 0 29 Q-12 29 -15 10 Z" fill="#e4c18c"/></g></g><circle class="rig-pin" cx="83" cy="133" r="7" fill="#e4c18c"/></g>
-        </g><g id="speed-trail" opacity="0" stroke-linecap="round"><path d="M-60 -8 H-24 M-75 0 H-25 M-55 8 H-24" fill="none" stroke="#e6ba4f" stroke-width="2"/></g><g id="perfect-halo" opacity="0" fill="none" stroke="#d4a437" stroke-width="1.5"><circle r="26"/><path d="M0 -34 v-5 M0 34 v5 M-34 0 h-5 M34 0 h5"/></g><g id="boost-effect" opacity="0"></g><g id="mascot" transform="translate(145 100)"><g class="bean-motion"><g id="bean" class="bean-character" data-outfit="parka" data-mood="freezing" stroke="#36513e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path class="bean-arm left" d="M-13 5 l-6 4" fill="none" stroke="#e69c37" stroke-width="5"/><path class="bean-arm right" d="M13 5 l6 4" fill="none" stroke="#e69c37" stroke-width="5"/><path d="M-8 16 l-4 5 M7 16 l5 5" fill="none" stroke-width="5"/>
-<path d="M-15 1 Q-18 -19 -2 -20 Q15 -19 15 0 Q14 18 0 18 Q-13 18 -15 1" fill="#f4aa43"/>
-<g class="bean-outfit bean-parka">
-<path d="M-15 -11 Q-17 -24 -2 -26 Q13 -27 15 -12Z" fill="#83b6ae" stroke-width="1.6"/>
-<circle cx="-1" cy="-29" r="4.5" fill="#d2e8df" stroke-width="1.5"/>
-<path d="M-16 -13 Q-1 -17 16 -13 L15 -7 Q0 -10 -15 -7Z" fill="#609b97" stroke-width="1.5"/>
-<path d="M-11 -22L-10 -17 M-5 -24L-5 -18 M2 -24L2 -18 M9 -22L9 -17" stroke="#609b97" stroke-width="1.1"/>
-<path d="M-13 8 Q0 12 13 8 L14 17 Q9 23 0 22 Q-10 22 -14 17Z" fill="#e98d72" stroke-width="1.6"/>
-<path d="M-12 14 Q0 17 12 14 M-10 19 Q0 22 10 19" fill="none" stroke="#cc725c" stroke-width="1.1"/>
-<path d="M0 12V21" stroke="#fff0cf" stroke-width="1.4"/>
-<path d="M-13 9L-17 11 M13 9L17 11" fill="none" stroke="#e98d72" stroke-width="5"/>
-<ellipse cx="-18" cy="12" rx="4" ry="4.5" fill="#a8d2cb" stroke-width="1.5"/><ellipse cx="18" cy="12" rx="4" ry="4.5" fill="#a8d2cb" stroke-width="1.5"/>
-</g>
-<g class="bean-outfit bean-jacket"><path d="M-15 -10 Q-17 -28 -2 -28 Q14 -28 15 -10Z" fill="#c67b5d"/><path d="M-16 -10 H16" stroke="#a15e49" stroke-width="5"/><circle cx="-2" cy="-30" r="4" fill="#f0c2a1"/><path d="M-14 8 Q0 5 14 8 L12 19 Q0 23 -12 19Z" fill="#7b9c80"/><path d="M0 8 V21" stroke="#52745f" stroke-width="1.4"/></g>
-<g class="bean-outfit bean-tshirt"><path d="M-14 8 L-19 10 L-15 16 L-11 14 L-11 20 Q0 23 11 20 L11 14 L15 16 L19 10 L14 8 Q0 13 -14 8Z" fill="#e5eed6"/></g>
-<g class="bean-outfit bean-sunhat"><path d="M-15 8 Q0 12 15 8 L13 20 Q0 24 -13 20Z" fill="#fff3d4"/><path d="M-12 -17 L-9 -28 Q0 -32 10 -27 L13 -17Z" fill="#dec18b"/><path d="M-19 -16 Q0 -22 21 -16 Q3 -10 -19 -16Z" fill="#edcf94"/><path d="M-11 -22 H11" stroke="#bd9869" stroke-width="3"/></g>
-<g class="bean-outfit bean-beach"><path d="M-14 11 Q0 14 14 11 L12 20 L2 20 L0 16 L-2 20 L-12 20Z" fill="#78c4c2"/><path d="M-11 13 H11" stroke="#e4faf0" stroke-width="2"/><path d="M-14 -7 Q-7 -10 -1 -7 Q5 -10 13 -7 L11 -1 Q5 3 1 -3 H-1 Q-5 3 -11 -1Z" fill="#426a66" stroke-width="1.3"/><path d="M-9 -6 L-6 -5 M5 -6 L8 -5" stroke="#b9e2d7" stroke-width="1.4"/></g>
-<g class="bean-face face-freezing">
-<ellipse cx="-10" cy="3" rx="3" ry="1.9" fill="#ef8e79" stroke="none"/><ellipse cx="10" cy="3" rx="3" ry="1.9" fill="#ef8e79" stroke="none"/>
-<ellipse cx="-5.5" cy="-1" rx="2.4" ry="2.9" fill="#36513e" stroke="none"/><ellipse cx="5.5" cy="-1" rx="2.4" ry="2.9" fill="#36513e" stroke="none"/>
-<circle cx="-6.2" cy="-2" r=".8" fill="#fffdf7" stroke="none"/><circle cx="4.8" cy="-2" r=".8" fill="#fffdf7" stroke="none"/>
-<path d="M-3 6 Q-1.5 4.5 0 6 T3 6" fill="none" stroke-width="1.4"/>
-<g class="bean-breath" fill="#fffdf7" stroke="none"><ellipse cx="17" cy="4" rx="3.5" ry="2" opacity=".75"/><ellipse cx="22" cy="2" rx="2.5" ry="1.7" opacity=".5"/></g>
-</g>
-<g class="bean-face face-chilly"><circle cx="-5" cy="-3" r="1.4" fill="#36513e" stroke="none"/><circle cx="6" cy="-3" r="1.4" fill="#36513e" stroke="none"/><path d="M-4 4 Q1 7 5 4" fill="none" stroke-width="1.4"/></g>
-<g class="bean-face face-content"><circle cx="-5" cy="-3" r="1.4" fill="#36513e" stroke="none"/><circle cx="6" cy="-3" r="1.4" fill="#36513e" stroke="none"/><path d="M-4 3 Q1 8 6 3" fill="none" stroke-width="1.4"/></g>
-<g class="bean-face face-happy"><path d="M-8 -3 Q-5 -7 -2 -3 M3 -3 Q6 -7 9 -3" fill="none" stroke-width="1.6"/><path d="M-6 3 Q0 12 7 3Z" fill="#fff1c7" stroke-width="1.4"/></g>
-<g class="bean-face face-delighted"><path d="M-7 2 Q0 14 8 2Z" fill="#fff4d4" stroke-width="1.4"/><circle cx="-10" cy="2" r="2.4" fill="#ed8b65" stroke="none"/><circle cx="11" cy="2" r="2.4" fill="#ed8b65" stroke="none"/></g>
-<g class="bean-face face-sad"><path d="M-9 -9 L-3 -12 M3 -12 L9 -9" fill="none" stroke-width="1.4"/><path d="M-8 -3 Q-5 0 -2 -3 M3 -3 Q6 0 9 -3" fill="none" stroke-width="1.5"/><path d="M-5 7 Q0 0 6 7" fill="none" stroke-width="1.7"/><path d="M11 2 Q7 7 11 9 Q15 7 11 2" fill="#98c9db" stroke-width="1"/></g>
-</g></g></g>
-        <g id="dust" opacity="0" fill="#e6dfcd"><circle cx="143" cy="177" r="6"/><circle cx="153" cy="174" r="4"/></g>
-        <text id="landing" x="410" y="201" text-anchor="middle" fill="#75876e" font-size="11"></text>
-        </g><g id="scene-hud"><text x="18" y="24" fill="#607b68" font-size="9" font-family="DM Sans, sans-serif" id="scene-distance">POLAR · 0 m</text></g>
-      </svg>
-      <span class="stage-caption" id="stage-caption">A little guess. A big leap.</span>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>laaunch now!</title>
+<meta name="description" content="laaunch now! is a daily number trivia game. Players plan four boosts, answer five number questions against a timer, and a catapult launches a small bean: the closer the answer, the further it flies, from the North Pole past Lapland, Tuscany and the Sahara to the Seychelles. Photoreal skies and landscapes, white panels, coral buttons. A Wordle-like daily quiz, guessing game, browser game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#164aa6">
+<style>
+@font-face{font-family:Nunito;src:url(nunito-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito-800.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{color-scheme:light;--panel:#fffdf7;--ink:#17325e;--sub:#4d6388;--coral:#e6755c;--on-coral:#2a0f08;--off:#dfe5ea;--rust:#96371f;--blush:#fde6df;--mist:#eef3f7;
+--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#2566c2}
+body{position:fixed;inset:0;font:700 14px/1.4 Nunito,system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;padding:0;background:none}
+button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:3px solid #17325e;outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ui{position:absolute;inset:0;pointer-events:none;overflow:hidden;overflow:clip}
+.scr{position:absolute;inset:0;opacity:0;transform:translateY(-8px);transition:opacity .22s,transform .28s cubic-bezier(.2,.8,.3,1);visibility:hidden}
+.scr.on{opacity:1;transform:none;visibility:visible}
+.scr.on .hit{pointer-events:auto}
+.panel{background:var(--panel);border-radius:18px;box-shadow:0 8px 22px rgba(8,30,80,.22)}
+.pill{background:var(--panel);border-radius:999px;box-shadow:0 8px 22px rgba(8,30,80,.28)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;border-radius:15px;background:var(--coral);color:var(--on-coral);font-weight:800;font-size:16px;box-shadow:0 6px 14px rgba(170,60,35,.30);transition:transform .1s}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:disabled{opacity:1;background:#eef1f4;color:var(--sub);box-shadow:0 6px 14px rgba(8,30,80,.18)}
+.link{height:44px;padding:0 14px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.sub{color:var(--sub)}
+.col{position:absolute;top:calc(16px + var(--st));left:0;right:0;margin:0 auto;width:min(100% - 30px,440px);display:flex;flex-direction:column;gap:10px;max-height:calc(100% - 28px - var(--st) - var(--sb));overflow-y:auto;overflow-x:clip;padding:2px 2px 26px;scrollbar-width:none;overscroll-behavior:contain}
+.col::-webkit-scrollbar{display:none}
+.bar{padding:11px 15px 13px;display:flex;flex-direction:column;gap:9px;font-size:13px}
+.bar>div:first-child{display:flex;justify-content:space-between;gap:12px}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.seg i{height:5px;border-radius:3px;background:var(--off);transition:background .3s}
+.seg i.done{background:var(--ink)}.seg i.now{background:var(--coral)}
+</style>
+</head>
+<body>
+<canvas id="world" role="img" aria-label="The bean stands beside its catapult at the North Pole"></canvas>
+<main id="ui">
+
+<style>
+.brand{position:absolute;top:calc(46px + var(--st));left:0;right:0;text-align:center;color:#fff}
+.brand p{font-size:13px;letter-spacing:.02em;text-shadow:0 1px 3px rgba(8,24,70,.6)}
+.brand h1{font-size:44px;line-height:1.12;font-weight:800;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(8,24,70,.42)}
+.round{position:absolute;top:calc(12px + var(--st));right:calc(12px + var(--sr));width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#fff;filter:drop-shadow(0 1px 3px rgba(8,24,70,.6))}
+.foot{position:absolute;left:0;right:0;bottom:calc(24px + var(--sb));margin:0 auto;width:min(100% - 40px,380px)}
+#slide{position:relative;height:66px;touch-action:none;cursor:grab}
+#slide span{position:absolute;inset:0 26px 0 66px;display:flex;align-items:center;justify-content:center;font-size:16px;pointer-events:none}
+#knob{position:absolute;left:5px;top:5px;width:56px;height:56px;border-radius:99px;display:flex;align-items:center;justify-content:center;color:#2a4a86;touch-action:none;cursor:inherit}
+#knob img{position:absolute;left:-1px;top:-1px;width:58px;height:58px;filter:drop-shadow(0 3px 4px rgba(20,40,80,.35));pointer-events:none}
+#knob svg{position:relative}
+#played{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+#played>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 2px}
+#played b{font-size:20px;font-weight:800}
+#played .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0}
+.soft{height:54px;border-radius:15px;background:var(--mist);font-size:15px;font-weight:800}
+#played .btn{height:50px}#played .soft{height:50px}
+</style>
+<section class="scr" id="home">
+  <button class="round hit" id="snd" aria-label="Sound" aria-pressed="true"></button>
+  <div class="brand"><p>The daily launch game</p><h1>laaunch now!</h1></div>
+  <div class="foot">
+    <div class="pill hit" id="slide"><span id="slideText">Loading</span><button id="knob" aria-label="Slide to launch now!"><img src="img/knob.webp" alt="" draggable="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <div class="panel hit" id="played" hidden><div><span id="playedWhere"></span><b id="playedM"></b></div><div class="two"><button class="btn" id="seeResult">See result</button><button class="soft" id="practiceHome">Practice round</button></div></div>
+  </div>
+</section>
+
+<style>
+.head{display:flex;align-items:center;height:44px;padding-right:13px;flex:none}
+.head button{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.head h1{flex:1;font-size:16px;font-weight:800}
+.dots{display:flex;align-items:center;gap:5px;font-size:13px}
+.dots i{width:10px;height:10px;border-radius:9px;background:var(--off);transition:background .2s}.dots i.on{background:var(--coral)}
+.guide{padding:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:none}
+.guide div{padding:5px 2px 7px;border-radius:12px;background:var(--mist);display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.3;color:var(--sub)}
+.guide b{font-size:15px;line-height:1.1;font-weight:800;color:var(--ink)}
+.mini{width:70px;height:50px;object-fit:contain;flex:none}
+#rows{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:9px;height:58px;padding:0 7px 0 8px}
+.row>span{flex:1;display:flex;flex-direction:column;gap:1px;line-height:1.2}
+.row b{font-size:17px;line-height:1.15;font-weight:800;color:var(--sub)}.row b.up{color:var(--rust)}
+.row button{width:44px;height:44px;border-radius:12px;background:var(--mist);font-size:22px;font-weight:800;line-height:1}
+.row button+button{background:var(--blush);color:var(--rust)}
+#rand{align-self:center;height:44px;padding:0 20px;font-size:14px;text-decoration:underline;text-underline-offset:3px;flex:none}
+#boost .col{gap:8px;padding-bottom:90px}
+#boost .foot{width:min(100% - 34px,436px)}
+@media (max-height:790px){.row{height:52px}.guide .mini{width:56px;height:40px}.row .mini{width:62px;height:44px}#boost .col,#rows{gap:6px}#boost .foot{bottom:calc(14px + var(--sb))}}
+</style>
+<section class="scr" id="boost" aria-labelledby="boostT">
+  <div class="col hit">
+    <div class="panel head"><button id="back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 id="boostT">Plan your boosts</h1><span class="dots" id="charges"></span></div>
+    <div class="panel guide" id="guide"></div>
+    <div id="rows"></div>
+    <button class="pill" id="rand">Randomise boosts</button>
+  </div>
+  <div class="foot"><button class="btn hit" id="start">Start question 1</button></div>
+</section>
+
+<style>
+.card{padding:16px;display:flex;flex-direction:column;gap:13px}
+.chips{display:flex;gap:6px;font-size:12px}
+.chips span{padding:4px 11px;border-radius:99px;background:#e2f0dc;color:#24591d}.chips span+span{background:var(--blush);color:var(--rust)}
+.card h1{font-size:20px;line-height:1.3;font-weight:800}
+.ans{display:flex;align-items:flex-end;gap:14px}
+.ans label{flex:1;display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--sub)}
+#num{width:100%;height:50px;padding:0 14px;border:2px solid #ccd8e6;border-radius:13px;background:#fff;font-size:19px;color:var(--ink);user-select:text;-webkit-user-select:text}
+#num::placeholder{color:var(--sub);opacity:1}
+#num:focus{outline:3px solid var(--coral);outline-offset:0;border-color:transparent}
+#num.no{animation:no .32s}
+@keyframes no{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.ring{position:relative;width:56px;height:56px;flex:none}
+.ring svg{display:block}.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-variant-numeric:tabular-nums}
+.ring.low{animation:beat 1s infinite}.ring.low span{color:var(--rust);font-weight:800}
+@keyframes beat{0%,40%,100%{transform:none}12%{transform:scale(1.09)}}
+</style>
+<section class="scr" id="ask" aria-labelledby="askQ">
+  <div class="col hit">
+    <div class="panel bar"><div><span class="qn"></span><span class="sub tr"></span></div><div class="seg" aria-hidden="true"></div></div>
+    <form class="panel card" id="form" autocomplete="off" novalidate>
+      <div class="chips"><span id="askD"></span><span id="askB"></span></div>
+      <h1 id="askQ"></h1>
+      <div class="ans"><label for="num">Your answer<input id="num" type="text" inputmode="numeric" enterkeyhint="go" placeholder="Type a number" maxlength="19"></label>
+        <div class="ring" id="ring" role="timer"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="#dfe5ea" stroke-width="5"/><circle id="arc" cx="28" cy="28" r="24" fill="none" stroke="#e6755c" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" transform="rotate(-90 28 28)"/></svg><span id="secs">30</span></div></div>
+      <button class="btn" id="launch">Launch</button>
+    </form>
+  </div>
+</section>
+
+<style>
+#gain{position:absolute;top:calc(22px + var(--st));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:8px 9px 8px 17px;font-size:20px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+#gain span+span{padding:4px 10px;border-radius:99px;background:var(--coral);color:var(--on-coral);font-size:13px;line-height:1.4}
+#route{position:absolute;left:0;right:0;bottom:calc(22px + var(--sb));margin:0 auto;width:min(100% - 32px,520px);padding:12px 15px 13px;display:flex;flex-direction:column;gap:10px}
+#route>div:first-child{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
+#line{position:relative;height:12px;margin:0}
+#line>i{position:absolute;left:6px;right:6px;top:5px;height:3px;background:var(--off)}
+#line>i+i{right:auto;width:calc((100% - 12px)*var(--p,0));background:var(--coral)}
+#line>b{position:absolute;top:0;width:12px;height:12px;margin-left:-6px;border-radius:9px;background:var(--panel);border:3px solid #c5cdd8}
+#line>b.hit2{background:var(--ink);border-color:var(--ink)}
+#line>u{position:absolute;top:-5px;left:calc(6px + (100% - 12px)*var(--p,0));width:22px;height:22px;margin-left:-11px;border-radius:99px;background:#f4aa43;border:3px solid var(--panel);box-shadow:0 1px 4px rgba(20,30,60,.35)}
+#names{display:flex;justify-content:space-between;font-size:11px;color:var(--sub)}
+</style>
+<section class="scr" id="fly">
+  <div class="pill" id="gain"><span id="gainM"></span><span id="gainB"></span></div>
+  <div class="panel" id="route"><div><span id="leg"></span><span class="sub" id="dist"></span></div><div id="line"></div><div id="names"></div></div>
+</section>
+
+<style>
+.out{padding:12px 14px 14px;display:flex;flex-direction:column;gap:9px}
+.tier{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;border-radius:12px;font-size:17px;font-weight:800}
+.t0{background:#fbe9a6;color:#6b5200}.t1{background:#cdeeea;color:#1d5e57}.t2{background:#d9efcf;color:#2a5c22}.t3{background:#fbe0b8;color:#7a4a0b}.t4{background:#ecdcea;color:#6a4364}
+.facts{display:flex;flex-direction:column;gap:5px;padding:0 2px;font-size:13px}
+.facts p:first-child{font-size:14px}
+#rOff{color:var(--rust);font-weight:800}
+.sw{height:44px;padding:0 2px;border-top:1px solid var(--off);display:flex;align-items:center;justify-content:space-between;font-size:13px;width:100%}
+.sw i{position:relative;width:44px;height:26px;border-radius:99px;background:#c3ccd6;transition:background .2s}
+.sw i::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:99px;background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+.sw[aria-checked=true] i{background:var(--ink)}.sw[aria-checked=true] i::after{left:21px}
+#ranges{display:flex;flex-direction:column;gap:4px}
+#ranges div{display:flex;justify-content:space-between;gap:8px;padding:5px 11px;border-radius:10px;font-size:12px}
+#ranges b{font-weight:800}#ranges .you{box-shadow:inset 0 0 0 2px currentColor}
+</style>
+<section class="scr" id="result">
+  <div class="col hit">
+    <div class="panel bar"><div><span class="qn"></span><span class="sub tr"></span></div><div class="seg" aria-hidden="true"></div></div>
+    <div class="panel out">
+      <div class="tier" id="rTier"><span></span><span></span></div>
+      <div class="facts"><p id="rAns"></p><p id="rOff"></p><p id="rNear"></p><p id="rAlso" class="sub"></p></div>
+      <button class="sw" id="sw" role="switch" aria-checked="false"><span>See ranges</span><i></i></button>
+      <div id="ranges" hidden></div>
+      <button class="btn" id="next">Next question</button>
     </div>
-<section id="distance-tracker" aria-label="Distance and landscape milestones"><div class="tracker-heading"><span><strong id="tracker-distance">0 m</strong><span id="tracker-location">North Pole</span></span><small id="tracker-next">Next: Lapland</small></div><div id="route-window" tabindex="0" aria-label="Route ruler. Scroll horizontally to explore milestones."><div id="route-ruler"><div class="ruler-rail"><div id="ruler-fill"></div><span id="ruler-marker"></span></div><div id="ruler-ticks"></div><div id="ruler-milestones"></div></div></div></section>
-<aside id="flight-distance" aria-label="Live launch distance" aria-live="off"><p id="live-boost">THIS LAUNCH · 1×</p><div class="live-distance"><strong id="live-distance">0</strong><span>m</span></div><p class="live-split"><span><b id="live-base">0</b> m base</span><span class="live-bonus">+<b id="live-bonus">0</b> m boost</span></p><p class="live-run">Run total <b id="live-run">0</b> m</p></aside>
-<button id="sound-toggle" type="button" aria-label="Mute sound" aria-pressed="false" title="Sound on · mute"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4L6 8H3V16H6L11 20Z"/><g class="sound-waves"><path d="M15 8Q19 12 15 16 M18 5Q25 12 18 19"/></g><path class="sound-slash" d="M16 9L22 15 M22 9L16 15"/></svg></button>
-<main class="shell">
-  <header><a href="/" class="wordmark" aria-label="laaunch now home">laaunch now<svg class="vehicle-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 50" fill="none" stroke="#526d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 37 L20 18 L31 37Z" fill="#d1ab7a"/><path d="M7 38H34 M20 20L39 13"/><path d="M33 11Q39 10 44 8Q44 19 36 18Z" fill="#ead2a6"/></svg></a><button id="rules-button" class="text-button">How to play</button></header>
-  <section id="lobby" hidden><p class="category" id="mode-label" hidden></p><div class="lobby-intro"><h1>The daily launch game</h1><svg class="lobby-mascot" viewBox="-30 -38 65 70" role="img" aria-label="A cold bean in a winter jacket"><g class="bean-motion" id="lobby-bean"></g></svg></div><p class="lobby-copy" id="lobby-copy">Five questions. 20 seconds each. One 2× boost to use when you feel confident.</p><div id="allocation-panel" hidden><p class="allocation-help" id="allocation-help">Assign <strong>4 boost charges</strong> before seeing the questions. Every question starts at 1×; each charge adds +1×.</p><div id="vehicle-guide" aria-label="Boosts: 2 times tailwind, 3 times paper plane, 4 times airliner, 5 times rocket"></div><div class="allocation-tools"><button id="randomise-boosts" type="button"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5H5C9 5 11 15 15 15H17M14 12L17 15L14 18M3 15H5C6.5 15 7.5 13 8.5 11M11.5 7C12.5 5 13.5 5 15 5H17M14 2L17 5L14 8"/></svg>Randomise boosts</button></div><div id="allocations"></div><p id="remaining" aria-live="polite"></p></div><button id="start" class="primary">Start game <span>↗</span></button><button id="resume" class="resume-button" hidden>Resume saved game</button><a id="experiment-link" hidden class="experiment-link" href="/launcher/pre-boost">Try the pre-boost experiment ↗</a><a id="difficulty-link" hidden class="experiment-link" href="/launcher/rising-difficulty">Try rising difficulty ↗</a></section>
-  <section id="play" aria-label="Launcher game" hidden>
-    <div class="eyebrow"><span id="round"></span><span id="total"></span></div>
-    <div id="progress" class="progress" aria-label="Question progress"></div>
-    <div class="question-panel"><div id="question-clock"><span id="planned-boost"></span><span id="difficulty" class="difficulty-badge" hidden></span><span id="timer" role="timer" aria-label="20 seconds remaining">20s</span></div>
-    <h1 id="question"></h1>
-    <div id="entry"><form id="guess-form" novalidate><label for="guess">Your best guess</label><div class="input-wrap"><input id="guess" name="guess" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" autocorrect="off" maxlength="13" placeholder="Go with your gut" aria-describedby="question input-error"><span id="unit"></span></div><p id="input-error" class="error" role="alert"></p>
-      <div class="boost-row"><button id="boost" type="button" aria-pressed="false"><span>2×</span> Use my boost</button><span id="boost-hint">One shot. Pick your moment.</span></div>
-    </form></div>
-    <div id="result" hidden aria-live="polite"><p id="achievement" hidden>✦ PERFECT GUESS ✦</p><p id="verdict"></p><div id="reveal" hidden><div class="answer-row"><span class="guess-answer">Your guess<strong id="your-answer"></strong></span><span class="correct-answer">Correct answer<strong id="actual-answer"></strong></span></div></div><p class="distance"><span id="distance"></span><span>m</span></p><p id="distance-note" class="small"></p></div>
-    <div class="action-panel"><button id="launch" class="primary" type="submit" form="guess-form">Laaunch <span>↗</span></button><button id="next" class="primary" hidden>Next question <span>→</span></button>
-    <details id="distance-details" hidden><summary>Answer & distance ranges</summary><p id="fact" class="fact"></p><a id="source" class="source" target="_blank" rel="noopener noreferrer">Check the fact ↗</a><div id="ranges"></div><p class="small">Whole numbers only. Your 2× boost doubles this distance.</p></details><p id="footnote" class="footnote">5 questions · one 2× boost · just for fun</p></div></div>
-  </section>
-  <section id="finish" hidden>
-    <div class="finish-summary">
-      <div class="finish-intro"><h1 id="finish-title" tabindex="-1">Your launch</h1><svg class="finish-mascot" viewBox="-30 -38 65 70" role="img" aria-label="Your bean at the final location"><g class="bean-motion" id="finish-bean"></g></svg></div>
-      <section id="comparison" aria-label="Estimated distance comparison" hidden><p class="comparison-label">MODELED ESTIMATE</p><p id="percentile-message"></p><svg id="bell-curve" viewBox="0 0 320 150" role="img" aria-label="Modeled bell curve of run distances"><path id="bell-area"/><path id="bell-line"/><line id="median-line" y1="30" y2="115"/><line id="score-line" y1="20" y2="115"/><circle id="score-dot" r="4"/><text id="score-label" y="14">You</text><text x="16" y="141">0 m</text><text id="bell-max" x="304" y="141" text-anchor="end"></text></svg><p id="modeled-median"></p><p class="comparison-note">Based on modeled accuracy and boost choices, with no live player data.</p></section>
-      <p class="final-distance"><strong id="final-distance"></strong><small>metres travelled</small></p>
-      <div class="finish-actions"><button id="share" class="secondary">Copy result <span aria-hidden="true">⧉</span></button><button id="restart" class="primary">Play again</button></div>
-      <div id="boost-summary" class="run-totals"></div>
+  </div>
+</section>
+
+<style>
+.end{padding:16px;display:flex;flex-direction:column;gap:12px}
+.end h1{font-size:20px;line-height:1.28;font-weight:800;margin-top:5px}
+#fM{font-size:36px;line-height:1;letter-spacing:-.02em;font-weight:800;font-variant-numeric:tabular-nums}
+#fT{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#fT span{height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px}
+.end p.c{text-align:center;font-size:12px}
+#after{position:absolute;left:50%;bottom:calc(22px + var(--sb));transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap}
+#after button{height:46px;padding:0 18px;font-size:14px}
+#after button+button{border-left:1px solid var(--off)}
+#copy{position:absolute;inset:0;background:rgba(10,30,80,.45);display:flex;align-items:center;justify-content:center;padding:20px;pointer-events:auto}
+#copy div{width:min(100%,340px);padding:16px;display:flex;flex-direction:column;gap:12px}
+#copy textarea{font:inherit;color:inherit;width:100%;height:92px;padding:10px;border:2px solid #ccd8e6;border-radius:12px;background:#fff;resize:none;user-select:text;-webkit-user-select:text}
+@media (min-width:820px) and (min-aspect-ratio:11/10){
+ .col{left:auto;right:max(32px,7vw);margin:0;top:calc(24px + var(--st));width:440px}
+ #ask .col,#result .col{gap:16px}
+ .card{padding:24px;gap:16px}.card h1{font-size:23px}
+ .brand{top:9vh}.brand h1{font-size:58px}
+ #boost .foot{left:auto;right:max(35px,calc(7vw + 3px));margin:0;width:434px}
+ #finish .col{top:12vh}
+ #after{left:auto;right:calc(max(32px,7vw) + 220px);transform:translateX(50%)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<section class="scr" id="finish">
+  <div class="col hit">
+    <div class="panel end">
+      <div><p class="sub" id="fR" style="font-size:13px"></p><h1 id="fH"></h1></div>
+      <p id="fM"></p>
+      <div id="fT" role="img"></div>
+      <button class="btn" id="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span id="shareT">Share</span></button>
+      <p class="sub c" id="fP"></p>
+      <p class="sub c" id="fN" style="margin-top:-8px"></p>
     </div>
-    <section class="run-journey" aria-labelledby="journey-title"><h2 id="journey-title">Your journey</h2><div class="journey-checkpoint journey-start"><span class="checkpoint-dot" aria-hidden="true"></span><span><strong>0 m</strong><small>North Pole</small></span></div><ol id="breakdown"></ol></section>
-  </section>
-  <footer>launcher <span>small guesses, big feelings.</span></footer>
-</main><dialog id="rules"><button class="close text-button" id="close-rules" aria-label="Close rules">×</button><h2>How to play</h2><p>5 questions. Whole-number answers. 20 seconds each.</p><p id="boost-rules">One 2× boost per run. Select it after reading a question, before launching, to double that question’s distance.</p><p id="distance-rules">Closer answers travel farther. Exact answers earn 1,000 m before boosts.</p><div id="tier-rules" class="rules-distances"><p class="rules-label">Distances before boosts</p><dl><div><dt>🏆 Certified Banger · exact</dt><dd>1,000 m</dd></div><div><dt>👨‍🍳 Let him cook</dt><dd>800 m</dd></div><div><dt>😎 Lowkey W</dt><dd>500 m</dd></div><div><dt>💀 Cooked</dt><dd>200 m</dd></div><div><dt>🫠 Total Plop</dt><dd>50 m</dd></div></dl></div><p>Time out: no answer, no launch, 0 m—even with a typed guess.</p><p>Each question has fixed ranges, identical for everyone. View them after answering.</p><details class="sound-credits"><summary>Sound credits</summary><p>Launch, flight and landing effects combine sounds from Pixabay, adapted for this game under the <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener noreferrer">Pixabay Content License</a>. The soft plop uses fvcalderan’s Avalanche samples (CC0). UI pops, submission notes and the Certified Banger fanfare are original synthesized sounds.</p></details><button id="got-it" class="primary">Got it</button></dialog><script type="module" src="./app.37c91c11232c.js"></script></body></html>
+  </div>
+  <div class="pill hit" id="after"><button id="again">Practice round</button><button id="goHome">Back home</button></div>
+</section>
+<div id="copy" hidden><div class="panel"><label for="copyT">Copy your result</label><textarea id="copyT" readonly></textarea><button class="btn" id="copyX">Done</button></div></div>
+<p id="say" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+</main>
+
+<script>
+/* ---------- content you can edit ---------- */
+const FIRST_DAY = '2026-12-24';      // day 1 of the question calendar
+const SECONDS = 30;                  // time per question
+const CHARGES = 4;                   // boost charges per game
+const SHARE_LINK = 'https://www.sushilathreya.com/launchnow/';
+const REGIONS = [                    // where each region starts, in metres
+  { name: 'North Pole', at: 0,    wear: 'parka',  land: 'np',         say: 'Still at the North Pole. At least the parka is warm 🥶' },
+  { name: 'Lapland',    at: 1000, wear: 'jacket', land: 'lapland',    say: 'Lapland! The reindeer have seen worse landings 🦌' },
+  { name: 'Tuscany',    at: 2500, wear: 'tshirt', land: 'tuscany',    say: 'Tuscany! Take your boots off and stay for dinner 🍝' },
+  { name: 'Sahara',     at: 4000, wear: 'sunhat', land: 'sahara',     say: 'The Sahara! So much beach, so little sea 🐪' },
+  { name: 'Seychelles', at: 5000, wear: 'beach',  land: 'seychelles', say: 'I mean, you might as well book a flight to Seychelles 😎' }
+];
+const TIERS = [
+  { e: '🏆', n: 'Certified Banger' }, { e: '👨‍🍳', n: 'Let him cook' }, { e: '😎', n: 'Lowkey W' }, { e: '💀', n: 'Cooked' }, { e: '🫠', n: 'Total Plop' }
+];
+const LEVELS = ['Easy', 'Medium', 'Tricky', 'Hard', 'Obscure'];
+const BOOSTS = { 2: 'Springs', 3: 'Propeller', 4: 'Rocket', 5: 'Two rockets' };
+/* question, answer, unit, "Also true" line; one of each level per day */
+const BANK = {
+  Easy: [
+    ["How many bones does an adult human have?", 206, "bones", "More than half of them are in the hands and feet."],
+    ["How many keys does a standard piano have?", 88, "keys", "52 of them are white and 36 are black."],
+    ["How many squares are on a chessboard?", 64, "squares", "Each player starts the game with 16 pieces."],
+    ["How many cards are in a standard deck, without jokers?", 52, "cards", "They split into four suits of 13 cards."],
+    ["How many hours are in a week?", 168, "hours", "That is 10,080 minutes."],
+    ["How many stars are on the flag of the United States?", 50, "stars", "The flag also has 13 stripes, one for each original colony."],
+    ["How many dots are there on a pair of dice?", 42, "dots", "Opposite sides of a die always add up to seven."],
+    ["How many days are in a leap year?", 366, "days", "2100 divides by four, but it will not be a leap year."],
+    ["How many letters are in the English alphabet?", 26, "letters", "The Hawaiian alphabet gets by with 13."],
+    ["How many teeth does a full adult set have, wisdom teeth included?", 32, "teeth", "Children have just 20 milk teeth."],
+    ["How many minutes are in a day?", 1440, "minutes", "A day also has 86,400 seconds."],
+    ["How many kilometres long is a marathon, to the nearest kilometre?", 42, "km", "The exact distance is 42.195 km."],
+    ["How many countries are in the European Union?", 27, "countries", "The Union works in 24 official languages."],
+    ["How many degrees are in a full circle?", 360, "degrees", "The number goes back to ancient Babylonian astronomers."]
+  ],
+  Medium: [
+    ["How many elements are in the periodic table?", 118, "elements", "J is the only letter that never appears in it."],
+    ["How many countries are members of the United Nations?", 193, "countries", "It started with 51 members in 1945."],
+    ["How many steps lead to the top of the Eiffel Tower?", 1665, "steps", "20,000 light bulbs make the tower sparkle at night."],
+    ["How many days does Mercury take to orbit the Sun?", 88, "days", "A single day on Venus lasts longer than its whole year."],
+    ["How many floors does the Burj Khalifa have above ground?", 163, "floors", "It is 828 metres tall."],
+    ["How many countries are in Africa, counting UN members?", 54, "countries", "Algeria is the largest of them by area."],
+    ["How many metres tall is the Statue of Liberty, from the ground to the torch?", 93, "metres", "Its copper skin is only about 2.4 mm thick."],
+    ["How many chromosomes are in a normal human body cell?", 46, "chromosomes", "A potato has 48."],
+    ["How many metres does sound travel in one second, in air at 20 °C?", 343, "metres", "In water it travels more than four times as fast."],
+    ["How many million kilometres is the Earth from the Sun, on average?", 150, "million km", "Sunlight needs a little over eight minutes to reach us."],
+    ["How many stations does the London Underground have?", 272, "stations", "Only about 45% of the network is actually in tunnels."],
+    ["How many numbered symphonies did Joseph Haydn write?", 104, "symphonies", "Beethoven wrote nine."],
+    ["How many sonnets are in Shakespeare’s 1609 collection?", 154, "sonnets", "Sonnet 99 has 15 lines instead of the usual 14."],
+    ["How many metres long is the main span of the Golden Gate Bridge?", 1280, "metres", "Its colour is officially called International Orange."]
+  ],
+  Tricky: [
+    ["How many windows does the Empire State Building have?", 6514, "windows", "The Empire State Building was built in about 410 days."],
+    ["How many kilometres long is the Great Barrier Reef?", 2300, "km", "It is made up of about 2,900 separate reefs."],
+    ["How many metres high is Mount Everest?", 8849, "metres", "The mountain still grows by a few millimetres a year."],
+    ["How many kilometres long is the Channel Tunnel?", 50, "km", "About 38 km of it runs under the sea."],
+    ["How many kilometres wide is the Moon?", 3475, "km", "It drifts nearly 4 cm further away from us every year."],
+    ["How many centimetres tall is the Mona Lisa?", 77, "cm", "She is painted on a wooden panel, not on canvas."],
+    ["How hot is the surface of the Sun, in degrees Celsius?", 5500, "degrees", "Its outer atmosphere is over a million degrees."],
+    ["How many kilometres is it around the Earth at the equator?", 40075, "km", "The ground there moves at about 1,670 km/h as the Earth spins."],
+    ["How many metres tall was the Great Pyramid of Giza when it was new?", 147, "metres", "It was the tallest thing people had built for over 3,800 years."],
+    ["How many metres long was the Titanic?", 269, "metres", "Only three of its four funnels carried smoke."],
+    ["How many metres does the arch of the Sydney Harbour Bridge span?", 503, "metres", "About six million rivets hold the bridge together."],
+    ["How many rooms does Buckingham Palace have?", 775, "rooms", "78 of them are bathrooms."],
+    ["How many rooms does the White House have?", 132, "rooms", "It also has 35 bathrooms and 28 fireplaces."],
+    ["How many kilometres long is the Nile?", 6650, "km", "Its basin stretches across 11 countries."]
+  ],
+  Hard: [
+    ["How many separate iron parts make up the Eiffel Tower?", 18038, "parts", "The tower weighs 10,100 tonnes in total."],
+    ["How many kilometres does light travel in one second?", 299792, "km", "That is more than seven times around the Earth."],
+    ["How many kilometres long is the Great Wall of China, all sections counted?", 21196, "km", "You cannot see it from the Moon with the naked eye."],
+    ["How many kilometres is the Moon from the Earth, on average?", 384400, "km", "The crew of Apollo 11 needed about three days to get there."],
+    ["How many stairs lead up to level 160 of the Burj Khalifa?", 2909, "stairs", "Above that, there are only ladders."],
+    ["How many kilometres wide is the Earth at the equator?", 12756, "km", "It is 43 km narrower from pole to pole."],
+    ["How many kilometres long was the original Route 66?", 3940, "km", "It ran through eight states, from Chicago to Santa Monica."],
+    ["How many kilometres wide is Jupiter at its equator?", 142984, "km", "A day there lasts less than ten hours."],
+    ["How many metres deep is Lake Baikal?", 1642, "metres", "It holds about a fifth of the world’s unfrozen fresh surface water."],
+    ["How many metres high is Angel Falls in Venezuela?", 979, "metres", "It is named after the American pilot Jimmie Angel."],
+    ["How many metres high is Kilimanjaro?", 5895, "metres", "The mountain has three volcanic cones."],
+    ["How many kilometres long was the Berlin Wall?", 155, "km", "About 43 km of it ran right through the city."],
+    ["How many kilometres long is the Suez Canal?", 193, "km", "It has no locks, so sea water flows straight through."],
+    ["How fast does the International Space Station fly, in km/h?", 28000, "km/h", "It goes around the Earth about 16 times a day."]
+  ],
+  Obscure: [
+    ["How many tiles cover the roof of the Sydney Opera House?", 1056006, "tiles", "They were made in Sweden."],
+    ["How many islands does Sweden have?", 267570, "islands", "People live on fewer than 1,000 of them."],
+    ["How many glass panes are in the Louvre Pyramid?", 673, "panes", "A stubborn myth says there are exactly 666."],
+    ["How many steps does the world’s longest stairway have, in Switzerland?", 11674, "steps", "It is opened once a year, for a race."],
+    ["How many languages are spoken in Papua New Guinea?", 840, "languages", "No other country has as many."],
+    ["How many metres deep is the deepest hole ever drilled?", 12262, "metres", "It is in Russia and only about 23 cm wide."],
+    ["How many rivets hold the Eiffel Tower together?", 2500000, "rivets", "It gets about 60 tonnes of paint at every repaint."],
+    ["How many days did the longest single stay in space last?", 437, "days", "Valeri Polyakov went around the Earth more than 7,000 times."],
+    ["How many kilograms of Moon rock and soil did the Apollo crews bring back?", 382, "kg", "It came from six landings."],
+    ["How many seats does Wembley Stadium have?", 90000, "seats", "It also has 2,618 toilets."],
+    ["How many letters are in the longest place name, a hill in New Zealand?", 85, "letters", "Locals just call it Taumata."],
+    ["How many seconds are in a year of 365 days?", 31536000, "seconds", "A billion seconds is nearly 32 years."],
+    ["How many positions can a chess game reach after one move each?", 400, "positions", "Each player has 20 possible first moves."],
+    ["How many litres of water fill an Olympic pool that is 2 metres deep?", 2500000, "litres", "The pool is 50 metres long and 25 metres wide."]
+  ]
+};
+/* ---------- art measurements written by the renderer ---------- */
+const ART = {"sprites":{"c_arm6":["catapult",0,0,819,540,-114.5,-250.12,2.0],"c_arm5":["catapult",821,0,823,528,-116.5,-241.62,2.0],"c_arm7":["catapult",0,542,818,519,-114.0,-239.62,2.0],"c_arm9":["catapult",820,542,818,516,-114.0,-238.12,2.0],"c_arm10":["catapult",0,1063,817,506,-113.5,-233.12,2.0],"c_arm8":["catapult",819,1063,818,493,-114.0,-226.62,2.0],"c_arm4":["catapult",0,1571,772,466,-119.0,-210.12,2.0],"c_arm3":["catapult",774,1571,705,368,-123.0,-160.12,2.0],"c_spr1":["catapult",0,2039,574,312,-118.0,-135.62,2.0],"c_arm0":["catapult",576,2039,835,301,-149.0,-126.62,2.0],"c_arm1":["catapult",0,2353,818,294,-144.5,-122.62,2.0],"c_armE":["catapult",820,2353,808,289,-139.5,-122.62,2.0],"c_arm2":["catapult",0,2649,763,273,-131.5,-112.12,2.0],"c_base":["catapult",765,2649,653,249,-114.0,-104.62,2.0],"c_prop2":["catapult",1420,2649,492,235,-125.5,-97.12,2.0],"c_prop0":["catapult",0,2924,497,229,-127.5,-93.62,2.0],"c_prop1":["catapult",499,2924,500,226,-129.5,-92.62,2.0],"c_rock5":["catapult",1001,2924,479,225,-17.0,-97.12,2.0],"c_spr0":["catapult",1482,2924,470,212,-114.0,-85.62,2.0],"c_rock4":["catapult",0,3155,415,171,-14.0,-74.62,2.0],"b_parka_stand":["bean_parka",0,0,575,302,-52.6,-107.03,2.5],"b_parka_stand_b":["bean_parka",577,0,576,302,-53.0,-107.03,2.5],"b_parka_land":["bean_parka",0,304,572,280,-44.6,-98.63,2.5],"b_parka_land_b":["bean_parka",574,304,573,280,-45.0,-98.63,2.5],"b_parka_fly":["bean_parka",1149,304,247,270,-49.2,-53.8,2.5],"b_parka_plop":["bean_parka",0,586,586,254,-46.6,-91.83,2.5],"b_parka_cup":["bean_parka",588,586,227,227,-45.8,-97.32,2.5],"b_parka_cup_b":["bean_parka",817,586,227,227,-45.8,-97.32,2.5],"b_jacket_fly":["bean_jacket",0,0,244,270,-48.6,-53.8,2.5],"b_jacket_stand":["bean_jacket",246,0,529,267,-49.0,-93.43,2.5],"b_jacket_stand_b":["bean_jacket",777,0,529,267,-49.0,-93.43,2.5],"b_jacket_plop":["bean_jacket",0,272,586,257,-46.6,-91.83,2.5],"b_jacket_land":["bean_jacket",588,272,563,252,-41.4,-87.83,2.5],"b_jacket_land_b":["bean_jacket",0,531,563,252,-41.4,-87.83,2.5],"b_jacket_cup":["bean_jacket",565,531,227,196,-45.8,-84.92,2.5],"b_jacket_cup_b":["bean_jacket",794,531,227,196,-45.8,-84.92,2.5],"b_tshirt_fly":["bean_tshirt",0,0,240,270,-47.8,-53.8,2.5],"b_tshirt_plop":["bean_tshirt",242,0,586,255,-46.6,-91.83,2.5],"b_tshirt_stand":["bean_tshirt",830,0,529,251,-49.0,-93.43,2.5],"b_tshirt_stand_b":["bean_tshirt",0,272,529,251,-49.0,-93.43,2.5],"b_tshirt_land":["bean_tshirt",531,272,563,238,-41.4,-87.83,2.5],"b_tshirt_land_b":["bean_tshirt",0,525,563,238,-41.4,-87.83,2.5],"b_tshirt_cup":["bean_tshirt",565,525,227,184,-45.8,-84.92,2.5],"b_tshirt_cup_b":["bean_tshirt",794,525,227,184,-45.8,-84.92,2.5],"b_sunhat_stand":["bean_sunhat",0,0,593,288,-57.8,-101.03,2.5],"b_sunhat_stand_b":["bean_sunhat",595,0,593,287,-57.8,-101.03,2.5],"b_sunhat_plop":["bean_sunhat",0,290,595,280,-46.6,-99.43,2.5],"b_sunhat_land":["bean_sunhat",597,290,582,271,-48.6,-93.03,2.5],"b_sunhat_fly":["bean_sunhat",1181,290,258,270,-51.4,-53.8,2.5],"b_sunhat_land_b":["bean_sunhat",0,572,582,270,-48.6,-93.03,2.5],"b_sunhat_cup":["bean_sunhat",584,572,262,201,-52.6,-91.72,2.5],"b_sunhat_cup_b":["bean_sunhat",848,572,262,201,-52.6,-91.72,2.5],"b_beach_stand":["bean_beach",0,0,593,285,-57.8,-101.03,2.5],"b_beach_stand_b":["bean_beach",595,0,593,285,-57.8,-101.03,2.5],"b_beach_plop":["bean_beach",0,287,595,281,-46.6,-99.43,2.5],"b_beach_fly":["bean_beach",597,287,258,270,-51.4,-53.8,2.5],"b_beach_land":["bean_beach",857,287,582,270,-48.6,-93.03,2.5],"b_beach_land_b":["bean_beach",0,570,582,270,-48.6,-93.03,2.5],"b_beach_cup":["bean_beach",584,570,262,209,-52.6,-91.72,2.5],"b_beach_cup_b":["bean_beach",848,570,262,209,-52.6,-91.72,2.5],"cov_snow":["covers",0,0,425,473,-105.0,-161.83,2.5],"cov_sand":["covers",427,0,424,436,-104.6,-161.83,2.5],"cov_grass":["covers",0,475,470,433,-104.6,-161.83,2.5]},"landTop":{"np":382.67,"lapland":249.33,"tuscany":389.33,"sahara":308.0,"seychelles":214.0,"seychelles_gold":214.0},"arm":[{"a":0.52,"seat":[-79.29,-23.82],"mid":[-84.17,-72.25]},{"a":0.42,"seat":[-85.83,-35.67],"mid":[-85.83,-84.5]},{"a":0.15,"seat":[-97.21,-70.54],"mid":[-84.12,-117.84]},{"a":-0.2,"seat":[-97.3,-118.34],"mid":[-68.87,-158.27]},{"a":-0.6,"seat":[-77.39,-169.16],"mid":[-36.09,-194.57]},{"a":-1.0,"seat":[-39.64,-207.87],"mid":[7.58,-214.84]},{"a":-1.4,"seat":[9.43,-228.34],"mid":[54.92,-216.19]},{"a":-1.75,"seat":[55.26,-228.99],"mid":[93.43,-201.98]},{"a":-1.95,"seat":[80.39,-222.14],"mid":[112.36,-188.12]},{"a":-1.78,"seat":[59.12,-228.29],"mid":[96.45,-200.15]},{"a":-1.86,"seat":[69.28,-225.85],"mid":[104.19,-194.83]}],"noz4":[[-5.2,-48.2]],"noz5":[[-5.2,-37.2],[-2.0,-75.1]]};
+</script>
+<script>
+'use strict';
+{
+const $ = id => document.getElementById(id), fmt = n => Math.round(n).toLocaleString('en-US');
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, smooth = t => (t = clamp(t), t * t * (3 - 2 * t));
+const span = (t, a, b) => clamp((t - a) / (b - a)), rnd = (a, b) => a + Math.random() * (b - a), out3 = t => 1 - (1 - t) ** 3, TAU = Math.PI * 2;
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), wideQ = matchMedia('(min-width:820px) and (min-aspect-ratio:11/10)');
+
+/* ---------- game rules ---------- */
+const limits = a => [0, Math.max(1, Math.floor(a * .025)), Math.max(3, Math.floor(a * .10)), Math.max(7, Math.floor(a * .25))];
+function score(answer, guess, boost) {            // closer answer = more metres; the tier is the headline
+  if (guess == null) return { tier: 4, m: 0 };
+  const e = Math.abs(guess - answer), L = limits(answer), tier = e === 0 ? 0 : e <= L[1] ? 1 : e <= L[2] ? 2 : e <= L[3] ? 3 : 4;
+  const base = [() => 1000, () => lerp(900, 700, e / L[1]), () => lerp(700, 400, (e - L[1]) / (L[2] - L[1])), () => lerp(400, 150, (e - L[2]) / (L[3] - L[2])), () => lerp(100, 10, clamp((e - L[3]) / Math.max(1, answer - L[3])))][tier]();
+  return { tier, m: Math.round(base / 10) * 10 * boost };
+}
+const regionAt = m => { let r = 0; REGIONS.forEach((q, i) => { if (m >= q.at) r = i; }); return r; };
+const routePos = m => { const r = regionAt(m), a = REGIONS[r].at, b = r < 4 ? REGIONS[r + 1].at : 9000; return r < 4 ? (r + (m - a) / (b - a)) / 4 : 1; };
+const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const dayNo = key => { const u = k => { const [y, m, d] = k.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; }; return u(key) - u(FIRST_DAY); };
+const mod = (a, n) => ((a % n) + n) % n;
+const dailySet = key => LEVELS.map((l, t) => { const n = BANK[l].length, d = dayNo(key); return mod(d + Math.floor(d / n) * [0, 3, 5, 9, 11][t], n); });
+const better = m => { const z = (m - 3350) / 1930, t = 1 / (1 + .2316419 * Math.abs(z)), p = .3989423 * Math.exp(-z * z / 2) * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return clamp(Math.round((z > 0 ? 1 - p : p) * 100), 1, 99); };
+
+/* ---------- state ---------- */
+const KEY = 'laaunch-now-v2', seen = [];
+let G = null, memory = null;
+const fresh = (practice, set) => ({ day: dayKey(), practice, set, phase: 'boost', b: [1, 1, 1, 1, 1], i: 0, a: [], m: 0, reg: 0, pane: 0, end: 0 });
+function read() { let s = memory; try { s = JSON.parse(localStorage.getItem(KEY)) || memory; } catch (_) {} return s && s.day === dayKey() && Array.isArray(s.set) ? s : null; }
+function save() { if (G && !G.practice) { memory = G; try { localStorage.setItem(KEY, JSON.stringify(G)); } catch (_) {} } }
+const Q = (i = G.i) => { const q = BANK[LEVELS[i]][G.set[i]]; return { text: q[0], a: q[1], unit: q[2], also: q[3], level: LEVELS[i] }; };
+const chargesLeft = () => CHARGES - G.b.reduce((s, v) => s + v - 1, 0);
+
+/* ---------- pictures ---------- */
+const IM = {}, waiting = {};
+function pic(n) { return waiting[n] || (waiting[n] = new Promise(ok => { const go = left => { const i = new Image(); i.onload = () => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(() => { IM[n] = i; ok(); }); i.onerror = () => left ? setTimeout(() => go(left - 1), 700) : ok(); i.src = 'img/' + n + '.webp'; }; go(2); })); }
+const load = (names, tick) => { let k = 0; return Promise.all(names.map(n => pic(n).then(() => tick && tick(++k / names.length)))); };
+const SKYCLOUDS = ['cloud_a', 'cloud_c', 'cloud_d', 'cloud_e', 'cloud_f', 'cloud_h', 'cloud_b'];
+const forRegion = r => ['land_' + REGIONS[r].land, 'bean_' + REGIONS[r].wear];
+
+/* ---------- sound: everything is synthesised, no files ---------- */
+const S_ = { on: true, c: null };
+try { S_.on = localStorage.getItem(KEY + '-sound') !== 'off'; } catch (_) {}
+function audio() {
+  if (!S_.on) return null;
+  if (!S_.c) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; try { const c = S_.c = new A(), g = S_.g = c.createGain(), k = c.createDynamicsCompressor(); g.gain.value = 2.2; g.connect(k); k.connect(c.destination); const n = S_.n = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } catch (_) { S_.c = null; return null; } }
+  if (S_.c.state === 'suspended') S_.c.resume().catch(() => {});
+  return S_.c;
+}
+function tone(f, d, { type = 'sine', v = .2, to = f, at = 0, a = .005 } = {}) { const c = audio(); if (!c) return; const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, to), t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g); g.connect(S_.g); o.start(t); o.stop(t + d + .05); }
+function hiss(d, f, { q = .8, v = .2, to = f, at = 0, a = .01, type = 'bandpass' } = {}) { const c = audio(); if (!c) return null; const t = c.currentTime + at, s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = S_.n; s.loop = true; b.type = type; b.Q.value = q; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(to, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0008, t + d); s.connect(b); b.connect(g); g.connect(S_.g); s.start(t, Math.random()); s.stop(t + d + .05); return { s, g, t }; }
+const play = {
+  tap: () => tone(520, .06, { v: .09, to: 640 }), no: () => tone(190, .14, { type: 'triangle', v: .16, to: 140 }), tick: () => tone(1050, .04, { type: 'triangle', v: .10 }),
+  boost: n => tone(260 * 1.19 ** n, .13, { type: 'triangle', v: .15, to: 330 * 1.19 ** n }), hop: () => tone(300, .2, { type: 'sine', v: .13, to: 620 }), sit: () => { tone(150, .1, { type: 'triangle', v: .2, to: 90 }); hiss(.07, 900, { v: .06 }); },
+  creak: () => { for (let i = 0; i < 5; i++) hiss(.05, 420 + i * 45, { q: 9, v: .22, at: i * .062 }); }, roll: () => { for (let i = 0; i < 9; i++) hiss(.06, 240 + (i % 3) * 60, { q: 3, v: .10, at: i * .085 }); },
+  fling: b => { tone(120, .22, { v: .5, to: 48 }); hiss(.12, 1700, { v: .3, to: 500 }); hiss(.7, 500, { v: .22, to: 2600, a: .05, q: 1.2 }); if (b > 1) for (let i = 0; i < 3; i++) tone(210 + i * 90, .34, { type: 'triangle', v: .12, to: 480 + i * 60, at: .02 + i * .05 }); if (b > 3) hiss(1.5, 260, { v: .5, to: 90, q: .4, a: .04, type: 'lowpass' }); },
+  wind: d => hiss(d, 420, { v: .16, to: 900, a: .5, q: .7 }), thud: k => { tone(110 * (k || 1), .18, { v: .42, to: 45 }); hiss(.16, 700, { v: .22, to: 240, type: 'lowpass' }); }, poof: () => hiss(.28, 1500, { v: .12, to: 500, q: .6 }),
+  tier: t => ({ 0: [523, 659, 784, 1047, 1319], 1: [523, 659, 784, 1047], 2: [523, 659, 784], 3: [330, 294], 4: [262, 220, 175] })[t].forEach((f, i) => tone(f, t < 3 ? .32 : .26, { type: 'triangle', v: .17, at: i * (t < 3 ? .085 : .15) }))
+};
+
+/* ---------- stage ---------- */
+const cv = $('world'), cx = cv.getContext('2d'); let W = 1, H = 1, S = 1, wide = false, D = 1;
+function size() { W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; wide = wideQ.matches; S = Math.max(H / 900, W / 1440, .74); D = Math.min(devicePixelRatio || 1, wide ? 1.6 : 2); cv.width = Math.round(W * D); cv.height = Math.round(H * D); }
+new ResizeObserver(size).observe(cv); size();
+/* scene coordinates are css pixels in a 1440 × 900 picture whose bottom edge sits on the bottom of the screen */
+const PANES = [249, 720, 1191], CAT = -42, LAND = 96, DOWN = 26, GY = 719, FOOT = 726, HOR = 540;
+const SKY = {   // [height above the horizon in degrees, colour]
+  np: [[0, '#e6f1f8'], [4, '#bfdcf2'], [11, '#6fa9e6'], [20, '#2566cb'], [34, '#123f9c'], [48, '#0c2c78']], lapland: [[0, '#f6dccb'], [3.5, '#e6cfd4'], [10, '#9dbbe6'], [20, '#3673d0'], [34, '#1848a3'], [48, '#0f2f78']],
+  tuscany: [[0, '#f3e6c6'], [4, '#d3dde0'], [11, '#7db2e4'], [21, '#2b6cc9'], [34, '#164aa6'], [48, '#0d2f80']], sahara: [[0, '#f7dcb0'], [4, '#dcd6c8'], [11, '#6fa9e0'], [21, '#1f62c4'], [34, '#0f3f9c'], [48, '#0a2a76']],
+  seychelles: [[0, '#e9f5f7'], [4, '#c0e2f3'], [11, '#6db0e8'], [20, '#2269cd'], [34, '#12429f'], [48, '#0b2d7a']], seychelles_gold: [[0, '#ffd58f'], [3.5, '#ffc083'], [8, '#f0ab95'], [14.5, '#a9a3c6'], [22, '#4f7ec8'], [48, '#143a88']],
+  high: [[0, '#d3e6f3'], [4, '#b5d6ef'], [11, '#6aa8e6'], [20, '#2464cb'], [34, '#113c9a'], [48, '#0b2a74']]
+};
+for (const k in SKY) SKY[k] = SKY[k].map(([e, c]) => [e, [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16))]);
+const mixSky = (a, b, t) => a.map((s, i) => [lerp(s[0], b[i][0], t), s[1].map((v, j) => lerp(v, b[i][1][j], t))]);
+
+const V = {                                       // everything the picture needs
+  reg: 0, pane: 0, gold: 0, cam: 0, alt: 0, k: 0, veil: 0, wipe: -1, shake: 0, km: 0, scroll: 0, side: 0, up: true, sky: null,
+  cat: { on: true, x: CAT, f: 10, b: 1, p: 0, j: 0, fire: 0 },
+  bean: { on: true, pose: 'stand', wear: 'parka', x: LAND, y: FOOT, rot: 0, k: 1, sq: 0, sv: 0, bob: 0, screen: false, cover: 0 },
+  trail: [], bits: [], fast: 1, busy: false, fade: 1
+};
+const scene = () => REGIONS[V.reg].land + (V.gold && V.reg === 4 ? '_gold' : '');
+const camX = (p = V.pane) => { const half = W / 2 / S; return clamp(PANES[p] + 4, half, 1440 - half) + V.cam; };
+const X = x => (x + PANES[V.pane] - camX()) * S + W / 2 - V.side, Y = y => H - (900 - y) * S + V.alt;
+
+function sprite(key, x, y, k = S, rot = 0, sx = 1, sy = 1, al = 1) {
+  const s = ART.sprites[key]; if (!s) return; const im = IM[s[0]]; if (!im) return;
+  cx.save(); cx.translate(x, y); if (rot) cx.rotate(rot); cx.scale(k * sx, k * sy); if (al < 1) cx.globalAlpha *= al;
+  cx.drawImage(im, s[1], s[2], s[3], s[4], s[5], s[6], s[3] / s[7], s[4] / s[7]); cx.restore();
+}
+function cloud(n, x, base, w, al = 1, flip) { const im = IM[n] || IM[n.replace('_gold', '')]; if (!im) return; const h = w * im.height / im.width; if (x - w / 2 > W || x + w / 2 < 0 || base < 0 || base - h > H) return; cx.globalAlpha = al; if (flip) { cx.save(); cx.translate(x, 0); cx.scale(-1, 1); cx.drawImage(im, -w / 2, base - h, w, h); cx.restore(); } else cx.drawImage(im, x - w / 2, base - h, w, h); cx.globalAlpha = 1; }
+
+/* resting clouds of each scene: name, x from the middle of the view, base line, width, drift */
+const PUFFS = [
+  [['h', 104, 538, 300, 5], ['e', -136, 470, 118, 9]], [['d', -66, 540, 330, 5], ['e', 150, 452, 104, 9]], [['a', 78, 536, 300, 5], ['c', -128, 496, 150, 8]]
+];
+function drawSky(t) {
+  const hz = lerp(H - (900 - HOR) * S + V.alt * .85, H * .60, smooth(span(V.k, .28, .5))), sky = V.sky || SKY[scene()], g = cx.createLinearGradient(0, 0, 0, hz), f = 875 * Math.max(S, .8);
+  const stops = sky.map(([e, c]) => [1 - Math.tan(e * Math.PI / 180) * f / hz, 'rgb(' + c.map(Math.round) + ')']).reverse();
+  let last = null; for (const [p, c] of stops) { if (p < 0) { last = c; continue; } if (last) { g.addColorStop(0, last); last = null; } g.addColorStop(clamp(p), c); }
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  return hz;
+}
+function drawScene(t) {
+  const gold = scene().endsWith('_gold') ? '_gold' : '', par = V.alt * .55, drift = t * 1.2;
+  const sx = x => (x - camX()) * S * .9 + W / 2 - V.side * .45, sy = y => H - (900 - y) * S + par;
+  cloud('cloud_f' + gold, sx(300 + drift % 60), sy(552), 760 * S, .92); cloud('cloud_f' + gold, sx(1130 + drift % 60), sy(554), 860 * S, .92, true);
+  PANES.forEach((px, i) => PUFFS[(i + V.reg) % 3].forEach(([n, x, y, w, d]) => cloud('cloud_' + (gold && n !== 'e' && n !== 'c' ? 'a' : n) + gold, sx(px + x + Math.sin(t * .02 * d + i) * d * 2), sy(y), w * S, 1, (i + V.reg) % 2)));
+  const key = 'land_' + scene(), im = IM[key] || IM['land_' + REGIONS[V.reg].land]; if (!im) return;
+  const top = ART.landTop[scene()], x0 = (0 - camX()) * S + W / 2 - V.side, w = 1440 * S, h = (900 - top) * S, y = Y(top);
+  for (let i = -1; i < 3; i++) { const x = x0 + i * w; if (x > W || x + w < 0) continue; if (i % 2) { cx.save(); cx.translate(x + w, 0); cx.scale(-1, 1); cx.drawImage(im, 0, y, w + .6, h + .6); cx.restore(); } else cx.drawImage(im, x, y, w + .6, h + .6); }
+}
+function flame(x, y, k, t) { for (const [c, w, l] of [['#ff6a24', 13, 62], ['#ffc53d', 8.5, 42], ['#fff3c0', 4.6, 24]]) { const L = l * (1 + .22 * Math.sin(t * 61 + w)) * k, q = w * k; cx.fillStyle = c; cx.beginPath(); cx.moveTo(x, y - q * .7); cx.bezierCurveTo(x - L * .3, y - q * 1.25, x - L * .7, y - q * .5, x - L, y + Math.sin(t * 47 + l) * 2 * k); cx.bezierCurveTo(x - L * .7, y + q * .5, x - L * .3, y + q * 1.25, x, y + q * .7); cx.fill(); } }
+const catAt = () => [X(V.cat.x) + V.cat.j * rnd(-1, 1), Y(GY) + V.cat.j * rnd(-.6, .6)];
+function drawCat(t) {
+  const c = V.cat; if (!c.on) return; const [x, y] = catAt(), B = V.bean, inCup = B.on && B.pose === 'cup';
+  sprite('c_base', x, y); if (c.b > 1) sprite(c.f > 2 ? 'c_spr1' : 'c_spr0', x, y); if (c.b > 2) sprite('c_prop' + Math.floor(c.p) % 3, x, y);
+  if (inCup) drawBean(t);
+  sprite(inCup || c.f > 5 ? 'c_arm' + c.f : c.f === 1 || c.f === 0 ? 'c_armE' : 'c_arm' + c.f, x, y);
+  if (c.b > 3) { if (c.fire > 0) (c.b > 4 ? ART.noz5 : ART.noz4).forEach(([a, b]) => flame(x + a * S, y + b * S, S * c.fire * (c.b > 4 ? 1 : 1.1), t)); sprite('c_rock' + c.b, x, y); }
+}
+let blinkAt = 2, blink = 0;
+function drawBean(t) {
+  const B = V.bean; if (!B.on) return; const n = 'b_' + B.wear + '_', bl = blink > 0 && 'stand cup land'.includes(B.pose) ? '_b' : '', br = calm.matches ? 0 : Math.sin(t * 2.6) * .012, k = S * B.k;
+  if (B.pose === 'cup') { const [x, y] = catAt(), a = ART.arm[V.cat.f]; sprite(n + 'cup' + bl, x + a.seat[0] * S, y + a.seat[1] * S, S, .42 - a.a + B.rot, 1 - B.sq * .5 - br * .6, 1 + B.sq + br); return; }
+  const x = B.screen ? B.x : X(B.x), y = B.screen ? B.y : Y(B.y);
+  if (B.pose === 'fly') { sprite(n + 'fly', x, y, k, B.rot, 1 - B.sq * .5, 1 + B.sq); return; }
+  sprite(n + B.pose + bl, x, y, k, B.rot, 1 - B.sq * .55 - br * .5, 1 + B.sq + br);
+  if (B.cover > 0) sprite('cov_' + ['snow', 'snow', 'grass', 'sand', 'sand'][V.reg], x, y + 2 * S, k * (.8 + .2 * B.cover), 0, 1, B.cover);
+}
+/* the long strip of land seen from high up: 1 css pixel per metre */
+function drawRoute() {
+  const kk = smooth((V.k - .45) / .55); if (kk <= 0) return; const R = Math.max(S * .96, W / 1300) * (1 + .5 * (1 - kk)), h = 430 * R, y = H - h + (1 - kk) * h * .35 + 2, cX = W * (wide ? .42 : .5);
+  for (let t = -2; t < 9; t++) { const x = cX + (-300 + t * 1400 - V.km) * R, w = 1400 * R; if (x > W || x + w < 0) continue; const n = t < 0 ? -1 - t : t > 4 ? (t % 2 ? 4 : 4) : t, flip = t < 0 || (t > 4 && t % 2 === 1), im = IM['route_' + n]; if (!im) continue; if (flip) { cx.save(); cx.translate(x + w, 0); cx.scale(-1, 1); cx.drawImage(im, 0, y, w + 1, h); cx.restore(); } else cx.drawImage(im, x, y, w + 1, h); }
+}
+const HIGH = [];   // clouds met on the way: name, x, y (0..1 of height), width, depth
+{ const N = [['f', .1, .50, 620, .16], ['c', .75, .40, 200, .20], ['f', 1.15, .56, 560, .18], ['e', .35, .30, 120, .24], ['a', .15, .60, 260, .42], ['d', .95, .66, 330, .50], ['c', .55, .17, 190, .38], ['h', 1.4, .74, 300, .62], ['a', .62, .22, 380, 1.5], ['d', 1.5, .92, 520, 1.75], ['c', 0, .96, 420, 1.6]]; for (const [n, x, y, w, d] of N) HIGH.push({ n: 'cloud_' + n, x, y, w, d }); }
+function drawHigh(near) {
+  const a = smooth((V.k - .3) / .5); if (a <= 0) return; const span_ = W + 900 * S;
+  for (const c of HIGH) { if ((c.d > 1) !== near) continue; const w = c.w * S * (wide ? 1.25 : 1); let x = mod(c.x * span_ - V.scroll * c.d, span_) - 450 * S; const y = c.y * H + (near ? 40 * S : 0) - (1 - V.k) * H * (.5 + c.d) * (V.up ? 1 : -1) * (near ? 1 : .8); cloud(c.n, x, y, w, near ? .96 * a : a, c.x > .8); }
+}
+const fog = f => { if (f > 0) { cx.fillStyle = 'rgba(244,249,254,' + f + ')'; cx.fillRect(0, 0, W, H); } };
+const drawFog = () => fog(.97 * smooth(span(V.k, .13, .33)) * (1 - smooth(span(V.k, .72, .95))));   // white-out inside the cloud layer; it hides the change of scenery
+function drawVeil() {   // the cloud layer the bean passes through
+  const k = V.alt / (H * 1.9); if (V.k > 0 && V.k < 1) { const u = span(k, .16, .92), dir = 1, L = [['h', .15, 0, 1.25], ['a', .85, .22, 1.35], ['d', .45, .45, 1.6], ['a', .1, .62, 1.3], ['h', .95, .8, 1.3]], big = Math.max(W, 560 * S);
+    for (const [n, x, o, w] of L) cloud('cloud_' + n, x * W, lerp(-.5, 2.6, u * 1.25 - o * .25) * H * dir + w * 60, w * big, clamp(Math.min(u, 1 - u) * 9), x > .5);}
+  if (V.wipe >= 0) { const u = V.wipe, big = Math.max(W * 1.2, 700 * S); for (const [n, y, o, w] of [['a', .35, 0, 1.2], ['h', .85, .12, 1.1], ['d', .62, .25, 1.4], ['a', 1.12, .1, 1.3], ['h', .5, .4, 1.2]]) cloud('cloud_' + n, lerp(W + big * .8, -big * .8, clamp(u * 1.3 - o * .3)), y * H + big * .15, w * big); fog(clamp(1.7 * Math.sin(Math.PI * span(u, .15, .85))) * .97); }
+}
+function drawTrail() { if (!V.trail.length) return; const n = V.trail.length; for (let i = 0; i < n; i++) { const p = V.trail[i], a = clamp(p.life / .5) * .95; cx.fillStyle = 'rgba(255,255,255,' + a + ')'; cx.beginPath(); cx.arc(p.x, p.y, 2.7 * S, 0, TAU); cx.fill(); } }
+const COL = [['#ffffff', '#dfeaf8'], ['#ffffff', '#dfeaf8'], ['#93a83f', '#d8c46a', '#8a6a3c'], ['#e6b671', '#d39a55'], ['#fbe6bd', '#e8cd9c']];
+function puff(x, y, n, colors, { v = 170, up = 150, g = 420, r = 5, life = .8 } = {}) { for (let i = 0; i < n; i++) V.bits.push({ x: x + rnd(-14, 14) * S, y: y + rnd(-4, 2) * S, vx: rnd(-v, v) * S, vy: -rnd(.15, 1) * up * S, g: g * S, r: rnd(.35, 1) * r * S, c: colors[i % colors.length], life: rnd(.55, 1) * life, t: 0, q: 0 }); }
+function smoke(x, y, n, c = 'rgba(255,255,255,.75)') { for (let i = 0; i < n; i++) V.bits.push({ x: x + rnd(-10, 10) * S, y: y + rnd(-6, 6) * S, vx: rnd(-80, 80) * S, vy: rnd(-70, 10) * S, g: -30, r: rnd(8, 18) * S, grow: 1, c, life: rnd(.35, .7), t: 0 }); }
+function confetti(x, y) { for (let i = 0; i < 90; i++) V.bits.push({ x, y, vx: rnd(-330, 330) * S, vy: rnd(-620, -220) * S, g: 620 * S, r: rnd(3, 5.5) * S, c: ['#e6755c', '#f4c33f', '#4fb3a5', '#fffdf7', '#4f8fe0'][i % 5], life: rnd(1.4, 2.4), t: 0, spin: rnd(4, 12), drag: 1.4 }); }
+const FL = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(.8, 2.2), v: rnd(.03, .07), s: rnd(0, 9) }));
+function drawBits(dt, t) {
+  for (const b of V.bits) { b.t += dt; b.vy += (b.g || 0) * dt; if (b.drag) { b.vx *= 1 - b.drag * dt; b.vy = Math.min(b.vy, 210 * S); } b.x += b.vx * dt; b.y += b.vy * dt; const u = b.t / b.life; if (u >= 1) continue; cx.globalAlpha = u < .6 ? 1 : (1 - u) / .4; if (b.grow) cx.globalAlpha *= .8 * (1 - u); cx.fillStyle = b.c;
+    if (b.spin) { cx.save(); cx.translate(b.x, b.y); cx.rotate(b.t * b.spin); cx.scale(1, Math.cos(b.t * b.spin * 1.3)); cx.fillRect(-b.r, -b.r * .6, b.r * 2, b.r * 1.2); cx.restore(); } else { cx.beginPath(); cx.arc(b.x, b.y, b.r * (b.grow ? 1 + u * 1.4 : 1 - u * .4), 0, TAU); cx.fill(); } }
+  cx.globalAlpha = 1; V.bits = V.bits.filter(b => b.t < b.life);
+  if (V.reg < 2 && V.k < .5 && !calm.matches) { cx.fillStyle = 'rgba(255,255,255,.85)'; cx.globalAlpha = 1 - V.k * 2; for (const f of FL) { f.y += f.v * dt * 1.4; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); } const x = mod(f.x * W + Math.sin(t * .6 + f.s) * 16 - V.side * .8, W); cx.beginPath(); cx.arc(x, mod(f.y * H + V.alt * .9, H * 1.04), f.r * Math.max(S, .9), 0, TAU); cx.fill(); } cx.globalAlpha = 1; }
+}
+
+/* ---------- clock and tweens ---------- */
+const tweens = new Set(); let last = 0, T = 0;
+const tween = (ms, fn) => new Promise(ok => { if (calm.matches && ms > 200) ms = 200; const w = { t: 0, ms, fn, ok }; tweens.add(w); fn(0); });
+const pause = ms => tween(ms, () => {});
+function frame(now) {
+  requestAnimationFrame(frame); let dt = Math.min(.05, (now - last) / 1000 || .016);
+  if (!V.busy && !tweens.size && !V.bits.length && now - last < 30) return;   // about 30 frames a second while nothing big moves
+  last = now; T += dt; const d = dt * V.fast;
+  for (const w of [...tweens]) { w.t += d * 1000; const p = clamp(w.t / w.ms); w.fn(p); if (p >= 1) { tweens.delete(w); w.ok(); } }
+  blinkAt -= dt; blink -= dt; if (blinkAt < 0) { blink = .13; blinkAt = Math.random() < .2 ? .28 : rnd(2, 5); }
+  const B = V.bean; if (B.sq || B.sv) { B.sv += (-420 * B.sq - 17 * B.sv) * d; B.sq += B.sv * d; if (Math.abs(B.sq) < .002 && Math.abs(B.sv) < .02) B.sq = B.sv = 0; }
+  if (V.shake > 0) V.shake = Math.max(0, V.shake - dt * 26);
+  cx.setTransform(D, 0, 0, D, 0, 0); cx.imageSmoothingQuality = 'high'; if (V.shake) cx.translate(rnd(-1, 1) * V.shake * S, rnd(-1, 1) * V.shake * S);
+  drawSky(T); drawHigh(false); drawRoute();
+  if (V.alt < H * 1.02 && V.ground !== false) { drawScene(T); drawCat(T); }
+  drawFog(); drawTrail(); if (V.bean.pose !== 'cup') drawBean(T); drawBits(dt, T); drawHigh(true); drawVeil(); tickTimer();
+}
+
+/* ---------- moves ---------- */
+const nudge = v => { V.bean.sv += v; };
+async function hopIn() {                       // from standing next to the catapult into the cup
+  const B = V.bean, c = V.cat, x0 = B.x, y0 = FOOT - 47; const a = ART.arm[1], x1 = c.x + a.mid[0], y1 = GY + a.mid[1];
+  c.f = 1; B.pose = 'stand'; B.cover = 0; await tween(130, p => { B.sq = -.16 * Math.sin(p * Math.PI / 2); }); play.hop(); B.sq = 0; B.pose = 'fly'; B.screen = false;
+  await tween(470, p => { B.x = lerp(x0, x1, p); B.y = lerp(y0, y1, p) - 120 * 4 * p * (1 - p); B.rot = lerp(-.35, -TAU - .35, smooth(p)); });
+  B.pose = 'cup'; B.rot = 0; c.f = 0; play.sit(); nudge(-3.4); await tween(110, () => {}); c.f = 1;
+}
+async function rollIn(boost) {
+  const c = V.cat, B = V.bean, b0 = B.x, from = -(W / 2 / S + 330); Object.assign(c, { on: true, f: 1, b: boost, fire: 0, x: from }); play.roll();
+  await tween(900, p => { c.x = lerp(from, CAT, out3(p)); c.j = (1 - p) * 1.2; const q = span(p, 0, .62); B.x = lerp(b0, LAND, q); B.y = FOOT - 15 * Math.abs(Math.sin(q * Math.PI * 3)); B.rot = .09 * Math.sin(q * Math.PI * 3) * (q < 1 ? 1 : 0); }); c.j = 0; B.y = FOOT; B.rot = 0;
+}
+function swapWear(r) { const B = V.bean, w = REGIONS[r].wear; if (B.wear === w) return; B.wear = w; play.poof(); smoke(B.screen ? B.x : X(B.x), (B.screen ? B.y : Y(B.y)) - 45 * S, 16); }
+function place(reg, pane, pose) { Object.assign(V, { reg, pane, alt: 0, k: 0, side: 0, cam: 0, sky: null, ground: true, gold: 0 }); Object.assign(V.bean, { on: true, pose, wear: REGIONS[reg].wear, x: LAND, y: FOOT, rot: 0, k: 1, sq: 0, sv: 0, screen: false, cover: 0 }); V.trail = []; }
+
+async function wipe(mid) { V.busy = true; let done = false; play.wind(1); await tween(1150, p => { V.wipe = p; if (p > .5 && !done) { done = true; mid(); } }); if (!done) mid(); V.wipe = -1; V.busy = false; }
+
+async function plop(r) {                       // hardly any distance: the bean just drops off the end
+  const B = V.bean, c = V.cat; V.busy = true; play.creak(); await tween(420, p => { c.f = p < .5 ? 1 : 0; c.j = p * 1.2; }); c.j = 0;
+  for (const f of [1, 2, 3]) { c.f = f; await tween(60, () => {}); }
+  const a = ART.arm[3], x0 = c.x + a.mid[0], y0 = GY + a.mid[1]; B.pose = 'fly'; const x1 = LAND - 4; tone(330, .5, { type: 'triangle', v: .12, to: 150 });
+  await tween(560, p => { c.f = p < .3 ? 3 : p < .6 ? 2 : 10; if (c.f === 10) c.f = 2; B.x = lerp(x0, x1, p); B.y = lerp(y0, FOOT - 40, p * p) - 90 * 4 * p * (1 - p) * .55; B.rot = p * 4.6; showDist(G.m - r.m + r.m * p, r.m * p, r); });
+  Object.assign(B, { pose: 'plop', x: x1 + 28, y: FOOT, rot: 0 }); play.thud(.9); V.shake = 3; nudge(-4.5); puff(X(B.x - 24), Y(FOOT), 26, COL[V.reg]); await tween(260, p => { B.cover = p; }); c.f = 1; V.busy = false;
+}
+
+async function fly(r) {
+  const B = V.bean, c = V.cat, from = G.m - r.m, reg = regionAt(G.m), short = r.m < 150, boost = r.b;
+  const ready = load([...forRegion(reg), ...[0, 1, 2, 3, 4].map(i => 'route_' + i)]);
+  legText(from, reg); showDist(from, 0, r); show('fly');
+  if (short) { await plop(r); return; }
+  V.busy = true;
+  if (calm.matches) { await ready; await tween(200, p => { V.wipe = p / 2; }); place(reg, G.pane, r.tier > 2 ? 'plop' : 'land'); V.bean.x = DOWN + (r.tier > 2 ? 30 : 0); c.on = false; V.bean.cover = 1; showDist(G.m, r.m, r); await tween(200, p => { V.wipe = .5 + p / 2; }); V.wipe = -1; V.busy = false; return; }
+  /* wind up */
+  play.creak(); if (boost > 2) for (let i = 0; i < 6; i++) hiss(.05, 300 + i * 60, { v: .08, at: .1 + i * .06 }); if (boost > 3) hiss(1.1, 200, { v: .3, to: 500, a: .5, type: 'lowpass' });
+  await Promise.all([ready, tween(boost > 3 ? 820 : 520, p => { c.f = p > .25 ? 0 : 1; c.j = p * (boost > 3 ? 2 : 1); c.p += p * .8; c.fire = boost > 3 ? smooth(p * 1.6) : 0; B.sq = -.10 * smooth(p); if (c.fire && Math.random() < .5) { const [x, y] = catAt(); smoke(x + ART.noz5[0][0] * S - 50 * S, y - 26 * S, 1); } })]);
+  c.j = 0; B.sq = 0; B.sv = 0;
+  /* swing */
+  play.fling(boost); if (navigator.vibrate) try { navigator.vibrate(25); } catch (_) {}
+  await tween(105, p => { c.f = 1 + Math.min(3, Math.floor(p * 4)); c.p += 1; });
+  const a = ART.arm[4], P0 = [X(c.x + a.mid[0]), Y(GY + a.mid[1])], C = [W * (wide ? .42 : .55), H * (wide ? .40 : .38)];
+  Object.assign(B, { pose: 'fly', screen: true, x: P0[0], y: P0[1], rot: 0, k: 1 }); V.shake = 4; V.up = true; V.trail = [];
+  const TA = 1.15, TC = clamp(.75 + r.m / 900, 1, 5), TD = 1.12, ALL = TA + TC + TD, ALT = H * 1.9, skyA = SKY[scene()], skyB = SKY[REGIONS[reg].land]; let swapped = false, drop = 0, trailX = 0, prev = 0; play.wind(ALL);
+  const w = DOWN; let L = null, seg = 0;
+  await tween(ALL * 1000, p => {
+    const t = p * ALL, dt = Math.max(0, t - prev); prev = t; const q = lerp(p, smooth(p), .55); V.km = from + r.m * q; showDist(V.km, r.m * q, r);
+    const sp = (430 + 170 * smooth(r.m / 3000)) * S * (.25 + .75 * smooth(Math.min(t / 1, (ALL - t) / .8))); V.scroll += sp * dt; const oldAlt = V.alt, oldX = B.x, oldY = B.y;
+    if (t < TA) { const u = t / TA; c.f = 4 + Math.min(4, Math.floor(t / .022)); if (t > .14) c.f = t > .22 ? 10 : 9; c.p += .8; c.fire = boost > 3 ? 1 - span(t, .3, .7) : 0; V.up = true;
+      V.alt = ALT * smooth(u * .92 + .0) * (u * .3 + .7); V.k = clamp(V.alt / ALT / .92); V.side = 560 * S * u ** 1.7; const e = out3(clamp(u * 1.15)); B.x = lerp(P0[0], C[0], smooth(u) * .4 + e * .6); B.y = lerp(P0[1], C[1], e) - Math.sin(u * Math.PI) * 40 * S; B.rot = lerp(0, TAU, out3(clamp(u * 1.05))); B.k = lerp(1, wide ? 1.5 : 1.42, smooth(u));
+      V.ground = V.alt / ALT < .54; V.sky = mixSky(skyA, SKY.high, smooth(V.k)); }
+    else if (t < TA + TC) { const u = t - TA; V.alt = ALT; V.k = 1; V.ground = false; V.sky = SKY.high; const f = smooth(u / .5) * smooth((TA + TC - t) / .5); B.x = C[0] + Math.sin(u * 1.5) * 13 * S * f; B.y = C[1] + Math.sin(u * 2.4) * 11 * S * f; B.rot = Math.sin(u * 1.9) * .16 * f; B.k = wide ? 1.5 : 1.42; }
+    else { const u = (t - TA - TC) / TD; if (!swapped) { swapped = true; V.up = false; const keep = { x: B.x, y: B.y, k: B.k, wear: B.wear }; V.reg = reg; V.pane = G.pane; V.gold = 0; c.on = false; V.cam = 0; Object.assign(B, keep, { pose: 'fly', screen: true }); }
+      V.alt = ALT * (1 - smooth(u)) * (1 - .0 * u); V.k = V.alt / ALT; V.side = -520 * S * (1 - out3(u)) ; V.ground = V.alt / ALT < .54; V.sky = mixSky(skyB, SKY.high, smooth(V.k)); const al = V.alt, sd = V.side; V.alt = 0; V.side = 0; L = [X(w), Y(FOOT - 44)]; V.alt = al; V.side = sd;
+      B.x = lerp(C[0], L[0], smooth(u)); B.y = lerp(C[1], L[1], u ** 2.6) - Math.sin(u * Math.PI) * 26 * S; B.rot = r.tier > 2 ? u * u * 7.6 : TAU * smooth(u); B.k = lerp(wide ? 1.5 : 1.42, 1, smooth(u)); if (!V.ground) V.side = V.side; }
+    const dx = t < TA ? sp * .9 : sp, dy = V.alt - oldAlt; drop += dt; for (const s of V.trail) { s.x -= dx * dt; s.y += dy * .9; s.life -= dt / (t > ALL - .5 ? .35 : 1.05); } V.trail = V.trail.filter(s => s.life > 0 && s.x > -20 && s.y < H + 40);
+    seg += Math.hypot(B.x - oldX + dx * dt, B.y - oldY - dy * .9); if (seg > 15 * S && t < ALL - .12) { seg = 0; V.trail.push({ x: B.x - 34 * S * B.k * Math.cos(.5), y: B.y + 20 * S * B.k, life: 1 }); }
+  });
+  /* touch down */
+  V.fast = 1; V.trail = []; V.sky = null; V.alt = V.k = V.side = 0; V.ground = true; const bad = r.tier > 2; Object.assign(B, { screen: false, x: w + (bad ? 30 : 0), y: FOOT, rot: 0, k: 1, pose: bad ? 'plop' : 'land' });
+  play.thud(1); V.shake = bad ? 7 : 5; if (navigator.vibrate) try { navigator.vibrate(bad ? [40, 40, 20] : 30); } catch (_) {} nudge(bad ? -6.5 : -5.5); puff(X(w), Y(FOOT), 40, COL[reg], { v: 230, up: 210 }); showDist(G.m, r.m, r); swapWear(reg);
+  await tween(150, p => { B.cover = p; });
+  if (!bad) { await tween(300, p => { B.y = FOOT - 26 * 4 * p * (1 - p); }); play.thud(1.5); nudge(-2.6); puff(X(w), Y(FOOT), 12, COL[reg], { v: 120, up: 90 }); }
+  if (r.tier === 0) confetti(X(w), Y(FOOT - 60));
+  V.busy = false;
+}
+
+/* ---------- screens ---------- */
+let current = '';
+function show(id) { current = id; document.querySelectorAll('.scr').forEach(s => { const on = s.id === id; s.classList.toggle('on', on); s.inert = !on; const c = on && s.querySelector('.col'); if (c) c.scrollTop = 0; }); }
+const say = t => { $('say').textContent = t; };
+const bars = (i, m, done) => { document.querySelectorAll('.qn').forEach(e => e.textContent = (G.practice ? 'Practice ' : 'Question ') + (i + 1) + ' / 5'); document.querySelectorAll('.tr').forEach(e => e.textContent = fmt(m) + ' m travelled'); document.querySelectorAll('.seg').forEach(e => { e.innerHTML = [0, 1, 2, 3, 4].map(n => '<i class="' + (n < i || (done && n === i) ? 'done' : n === i ? 'now' : '') + '"></i>').join(''); }); };
+const mini = b => { const c = document.createElement('canvas'); c.width = 210; c.height = 150; c.className = 'mini'; c.setAttribute('aria-hidden', 'true'); const g = c.getContext('2d'), k = .8; const put = n => { const s = ART.sprites[n], im = s && IM[s[0]]; if (im) g.drawImage(im, s[1], s[2], s[3], s[4], 120 + s[5] * k, 134 + s[6] * k, s[3] / s[7] * k, s[4] / s[7] * k); }; put('c_base'); if (b > 1) put('c_spr0'); if (b > 2) put('c_prop0'); put('c_armE'); if (b > 3) put('c_rock' + b); return c; };
+
+function untilMidnight() { const n = new Date(), m = Math.max(1, Math.ceil((new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 6e4)), h = Math.floor(m / 60); return 'Next game in ' + (h ? h + ' h ' : '') + m % 60 + ' min'; }
+function goHome() {
+  const s = read(); G = s; const done = s && s.phase === 'done'; $('slide').hidden = !!done; $('played').hidden = !done; $('slideText').textContent = s && !done ? 'Slide to carry on' : 'Slide to launch now!'; $('knob').setAttribute('aria-label', $('slideText').textContent);
+  if (done) { $('playedWhere').textContent = 'Today · ' + REGIONS[regionAt(s.m)].name; $('playedM').textContent = fmt(s.m) + ' m'; }
+  setKnob(0); const r = s && !done ? s.reg : 0, p = s && !done ? s.pane : 0; place(r, p, 'stand'); Object.assign(V.cat, { on: true, x: CAT - 14, f: 1, b: 1, fire: 0, j: 0 }); show('home');
+}
+/* slider */
+const slide = $('slide'), knob = $('knob'); let drag = null, knobX = 0, ready = false;
+const room = () => slide.clientWidth - 66;
+function setKnob(x) { knobX = x; knob.style.transform = 'translateX(' + x + 'px)'; $('slideText').style.opacity = clamp(1 - x / 140); }
+const back = from => tween(220, p => setKnob(from * (1 - out3(p))));
+async function go() { if (!ready || V.busy) return; const x = knobX; audio(); play.boost(3); await tween(Math.max(1, 200 * (1 - x / room())), p => setKnob(lerp(x, room(), p))); begin(); }
+slide.addEventListener('pointerdown', e => { if (!ready) return; audio(); drag = { x: e.clientX - knobX, m: 0 }; try { slide.setPointerCapture(e.pointerId); } catch (_) {} });
+slide.addEventListener('pointermove', e => { if (!drag) return; const x = clamp(e.clientX - drag.x, 0, room()); drag.m = Math.max(drag.m, x); setKnob(x); });
+const drop = () => { if (!drag) return; const m = drag.m; drag = null; if (knobX > room() * .7) go(); else { if (m < 6 && !calm.matches) { play.tap(); tween(420, p => setKnob(34 * Math.sin(p * Math.PI) * (1 - p * .4))); } else back(knobX); } };
+slide.addEventListener('pointerup', drop); slide.addEventListener('pointercancel', drop);
+knob.addEventListener('keydown', e => { if (['Enter', ' ', 'ArrowRight'].includes(e.key)) { e.preventDefault(); go(); } });
+
+function begin() {
+  if (!G || G.phase === 'done') { G = fresh(false, dailySet(dayKey())); save(); }
+  if (G.phase === 'boost') goBoost(); else if (G.phase === 'ask') goAsk(true); else goResult(true);
+}
+function practice() { const today = dailySet(dayKey()); let set, n = 0; do { set = LEVELS.map((l, t) => { let k; do k = Math.floor(Math.random() * BANK[l].length); while (k === today[t]); return k; }); } while (++n < 30 && set.some((k, t) => seen.some(s => s[t] === k))); seen.push(set); if (seen.length > 4) seen.shift(); audio(); wipe(() => { G = fresh(true, set); place(0, 0, 'stand'); Object.assign(V.cat, { on: true, x: CAT - 14, f: 1, b: 1, fire: 0 }); goBoost(); }); }
+
+/* boosts */
+$('guide').innerHTML = [2, 3, 4, 5].map(n => '<div><b>' + n + '×</b><span>' + BOOSTS[n] + '</span></div>').join('');
+function goBoost() { place(0, 0, 'stand'); V.cat.on = true; V.cat.x = CAT - 14; V.cat.f = 1; V.cat.b = 1; document.querySelectorAll('#guide>div').forEach((d, i) => { const o = d.querySelector('canvas'); if (o) o.remove(); d.prepend(mini(i + 2)); }); drawRows(); show('boost'); }
+function drawRows(hot) {
+  const left = chargesLeft(); $('charges').innerHTML = Array.from({ length: CHARGES }, (_, i) => '<i class="' + (i < left ? 'on' : '') + '"></i>').join('') + '<span style="margin-left:3px">' + left + ' left</span>';
+  const box = $('rows'); if (!box.children.length) LEVELS.forEach((l, i) => { const r = document.createElement('div'); r.className = 'panel row'; r.innerHTML = '<span>Q' + (i + 1) + ' ' + l + '<b></b></span><button aria-label="Take a boost from question ' + (i + 1) + '">−</button><button aria-label="Add a boost to question ' + (i + 1) + '">+</button>'; const [m, p] = r.querySelectorAll('button'); m.onclick = () => set(i, -1); p.onclick = () => set(i, 1); box.append(r); });
+  [...box.children].forEach((r, i) => { const v = G.b[i], b = r.querySelector('b'); if (r.dataset.v !== String(v) || !r.querySelector('canvas')) { const o = r.querySelector('canvas'); if (o) o.remove(); r.prepend(mini(v)); r.dataset.v = v; } b.textContent = v + '×'; b.className = v > 1 ? 'up' : ''; const [m, p] = r.querySelectorAll('button'); m.disabled = v <= 1; p.disabled = v >= 5 || left <= 0; });
+  $('start').disabled = left > 0; $('start').textContent = left > 0 ? 'Place ' + left + ' more boost' + (left > 1 ? 's' : '') : 'Start question 1';
+}
+function set(i, d) { const v = G.b[i] + d; if (v < 1 || v > 5 || (d > 0 && chargesLeft() < 1)) return; G.b[i] = v; V.cat.b = v; nudge(d > 0 ? 2 : -1.6); play.boost(v); save(); drawRows(); }
+$('rand').onclick = () => { const n = [1, 1, 1, 1, 1]; for (let k = 0; k < CHARGES;) { const i = Math.floor(Math.random() * 5); if (n[i] < 5) { n[i]++; k++; } } G.b = n; V.cat.b = Math.max(...n); nudge(2.4); play.boost(2); setTimeout(() => play.boost(4), 90); save(); drawRows(); };
+$('back').onclick = () => { play.tap(); if (G.practice) G = null; goHome(); };
+$('start').onclick = async () => { if (V.busy || chargesLeft() > 0) return; V.busy = true; play.tap(); show(''); V.cat.b = G.b[0]; await hopIn(); await tween(180, p => { V.cat.x = lerp(CAT - 14, CAT, p); }); V.busy = false; goAsk(); };
+
+/* question */
+let timing = false, ticked = 99;
+function goAsk(resume) {
+  const q = Q(); if (!resume || !G.end) { G.phase = 'ask'; G.end = Date.now() + SECONDS * 1000 + 350; save(); }
+  if (resume) { place(G.reg, G.pane, 'cup'); } Object.assign(V.cat, { on: true, x: CAT, f: 1, b: G.b[G.i], fire: 0, j: 0 }); Object.assign(V.bean, { pose: 'cup', rot: 0, screen: false });
+  bars(G.i, G.m); $('askD').textContent = q.level; $('askB').textContent = G.b[G.i] + '× boost'; $('askQ').textContent = q.text; const n = $('num'); n.value = ''; n.disabled = false; $('launch').disabled = false; show('ask'); timing = true; ticked = 99; V.busy = false; say('Question ' + (G.i + 1) + ' of 5. ' + q.text);
+  cv.setAttribute('aria-label', 'The bean waits in the catapult. Place: ' + REGIONS[G.reg].name); if (matchMedia('(hover:hover) and (pointer:fine)').matches) n.focus({ preventScroll: true });
+  for (let r = G.reg; r < 5; r++) load(forRegion(r)); load([0, 1, 2, 3, 4].map(i => 'route_' + i));
+}
+function tickTimer() { if (!timing) return; const left = Math.max(0, G.end - Date.now()) / 1000, s = Math.min(SECONDS, Math.ceil(left)); $('arc').style.strokeDashoffset = 150.8 * (1 - clamp(left / SECONDS)); if (s !== ticked) { ticked = s; $('secs').textContent = s; $('ring').setAttribute('aria-label', s + ' seconds left'); $('ring').classList.toggle('low', s <= 5); if (s <= 5 && s > 0) { play.tick(); nudge(1.1); } if (s === 5) say('5 seconds left'); } if (left <= 0) launch(true); }
+setInterval(() => { if (document.hidden) tickTimer(); }, 1000);
+const digits = s => s.replace(/\D/g, '').slice(0, 13);
+$('num').addEventListener('input', e => { const n = e.target, at = digits(n.value.slice(0, n.selectionStart)).length, v = digits(n.value).replace(/^0+(?=\d)/, ''); n.value = v.replace(/\B(?=(\d{3})+$)/g, ','); let i = 0, k = 0; while (k < at && i < n.value.length) if (/\d/.test(n.value[i++])) k++; try { n.setSelectionRange(i, i); } catch (_) {} });
+$('form').addEventListener('submit', e => { e.preventDefault(); launch(false); });
+async function launch(late) {
+  if (!timing) return; const n = $('num'), v = digits(n.value); if (!v && !late) { n.classList.remove('no'); void n.offsetWidth; n.classList.add('no'); play.no(); n.focus({ preventScroll: true }); return; }
+  timing = false; n.blur(); n.disabled = true; $('launch').disabled = true; $('ring').classList.remove('low'); audio();
+  const q = Q(), g = v ? Number(v) : null, b = G.b[G.i], r = { ...score(q.a, g, b), g, b }; G.a[G.i] = r; G.m += r.m; const reg = regionAt(G.m); if (r.m >= 150) { let p = (G.pane + 1) % 3; if (reg === 4 && p === 0) p = 1; if (wide) p = W < 1250 ? 0 : reg === 4 ? 1 : (G.pane + 1) % 2; G.pane = p; } G.reg = reg; G.phase = 'result'; G.end = 0; save();
+  if (g == null) { goResult(); return; }
+  try { await fly(r); await pause(r.tier === 0 ? 900 : 520); goResult(); } catch (err) { console.error(err); tweens.clear(); V.wipe = -1; V.shake = 0; V.busy = false; goResult(true); }
+}
+$('fly').parentNode.parentNode.addEventListener('pointerdown', () => { if (current === 'fly') V.fast = 4.5; });
+function legText(m, to) { const r = regionAt(m), nx = Math.max(to, r); $('leg').textContent = nx > r ? REGIONS[r].name + ' → ' + REGIONS[nx].name : REGIONS[r].name; }
+$('line').innerHTML = '<i></i><i></i>' + REGIONS.map((_, i) => '<b style="left:calc(6px + (100% - 12px)*' + i / 4 + ')"></b>').join('') + '<u></u>'; $('names').innerHTML = REGIONS.map(r => '<span>' + r.name + '</span>').join('');
+let shownM = -1; function showDist(m, gain, r) { const k = Math.round(m); if (k === shownM && r.m) return; shownM = k; $('gainM').textContent = '+' + fmt(gain) + ' m'; $('gainB').textContent = r.b + '×'; $('dist').textContent = fmt(m) + ' m'; $('line').style.setProperty('--p', routePos(m).toFixed(4)); [...$('line').querySelectorAll('b')].forEach((b, i) => b.classList.toggle('hit2', m >= REGIONS[i].at)); }
+
+/* result */
+const pct = x => x >= 1000 ? null : x >= .95 ? Math.round(x) : x >= .1 ? x.toFixed(1) : null;
+function goResult(resume) {
+  const q = Q(), r = G.a[G.i], L = limits(q.a), e = r.g == null ? 0 : r.g - q.a, ae = Math.abs(e);
+  if (resume) {
+    if (r.g == null) {
+      place(G.reg, G.pane, 'cup');
+      Object.assign(V.cat, { on: true, x: CAT, f: 1, b: r.b, fire: 0, j: 0 });
+    } else {
+      place(G.reg, G.pane, r.tier > 2 ? 'plop' : 'land');
+      V.bean.cover = 1; V.bean.x = DOWN + (r.tier > 2 ? 30 : 0); V.cat.on = false;
+    }
+    load(forRegion(G.reg));
+  }
+  bars(G.i, G.m, true); const t = $('rTier'); t.className = 'tier t' + r.tier; t.children[0].textContent = TIERS[r.tier].e + ' ' + TIERS[r.tier].n; t.children[1].textContent = '+' + fmt(r.m) + ' m';
+  $('rAns').textContent = (r.g == null ? 'No answer in time' : 'Your answer ' + fmt(r.g)) + ' · Answer ' + fmt(q.a); const p = pct(ae / q.a * 100), way = e > 0 ? 'high' : 'low';
+  $('rOff').textContent = r.g == null ? 'The bean fell asleep in the cup' : !e ? 'Exactly right' : p != null ? p + '% too ' + way : ae / q.a < .001 ? 'Less than 0.1% too ' + way : 'About ' + fmt(r.g / q.a) + ' times too ' + way;
+  $('rOff').style.color = r.g != null && !e ? '#24591d' : '';
+  $('rNear').hidden = r.g == null || !e; if (e) { const need = ae - L[r.tier - 1]; $('rNear').textContent = fmt(need) + ' ' + (need === 1 ? one(q.unit) : q.unit) + (e > 0 ? ' lower' : ' higher') + ' would have been ' + TIERS[r.tier - 1].e + ' ' + TIERS[r.tier - 1].n; }
+  $('rAlso').textContent = 'Also true: ' + q.also;
+  const lo = i => Math.max(0, q.a - L[i]), rows = [fmt(q.a) + ' exactly', fmt(lo(1)) + ' – ' + fmt(q.a + L[1]), fmt(lo(2)) + ' – ' + fmt(q.a + L[2]), fmt(lo(3)) + ' – ' + fmt(q.a + L[3]), 'anything further']; $('ranges').innerHTML = TIERS.map((x, i) => '<div class="t' + i + (i === r.tier ? ' you' : '') + '"><b>' + x.e + ' ' + x.n + '</b><span>' + rows[i] + '</span></div>').join(''); $('ranges').hidden = true; $('sw').setAttribute('aria-checked', 'false');
+  $('next').textContent = G.i < 4 ? 'Next question' : 'See where you ended up'; show('result'); if (!resume) play.tier(r.tier); say(TIERS[r.tier].n + '. Plus ' + fmt(r.m) + ' metres. The answer is ' + fmt(q.a) + '.'); cv.setAttribute('aria-label', 'The bean has landed. Place: ' + REGIONS[G.reg].name); if (matchMedia('(hover:hover) and (pointer:fine)').matches) $('next').focus({ preventScroll: true }); shownM = -1;
+}
+const one = u => ({ countries: 'country', symphonies: 'symphony', degrees: 'degree', metres: 'metre', teeth: 'tooth' })[u] || (/^(km|km\/h|cm|kg|million km)$/.test(u) ? u : u.replace(/s$/, ''));
+$('sw').onclick = () => { const o = $('sw').getAttribute('aria-checked') !== 'true'; $('sw').setAttribute('aria-checked', o); $('ranges').hidden = !o; play.tap(); };
+$('next').onclick = async () => { if (V.busy || current !== 'result') return; V.busy = true; play.tap();
+  if (G.i === 4) { G.phase = 'done'; save(); if (G.reg === 4) await load(['land_seychelles_gold', 'cloud_a_gold', 'cloud_c_gold', 'cloud_e_gold', 'cloud_f_gold']); show(''); V.busy = false; await wipe(ending); return finish(); }
+  G.i++; G.phase = 'ask'; G.end = 0; save();
+  if (G.a[G.i - 1].g == null) { goAsk(); return; }
+  show(''); const stays = V.cat.on; const B = V.bean; await load(['bean_' + B.wear]); if (B.pose === 'plop') { play.hop(); B.x -= 28; B.pose = 'land'; nudge(3.5); } B.cover = 0;
+  if (stays) { V.cat.b = G.b[G.i]; const x = B.x; B.pose = 'stand'; await tween(160, p => { B.x = lerp(x, LAND, p); }); } else { B.pose = 'stand'; await rollIn(G.b[G.i]); } await hopIn(); await pause(120); goAsk(); };
+
+/* finish */
+function ending() { place(G.reg, G.reg === 4 ? 0 : G.pane, 'land'); V.gold = 1; V.cat.on = false; Object.assign(V.bean, { x: G.reg === 4 ? 66 : 14, y: FOOT + 12, k: 1.3, cover: 1 }); }
+function finish(quiet) {
+  const r = regionAt(G.m), s = REGIONS[r]; $('fR').textContent = (G.practice ? 'Practice · ' : '') + 'Rank ' + (r + 1) + ' of 5 · ' + s.name; $('fH').textContent = s.say; $('fT').innerHTML = G.a.map(a => '<span class="t' + a.tier + '">' + TIERS[a.tier].e + '</span>').join(''); $('fT').setAttribute('aria-label', 'Your five results: ' + G.a.map(a => TIERS[a.tier].n).join(', '));
+  $('fP').textContent = 'Better than ~' + better(G.m) + '% of players (estimate)'; $('fN').textContent = G.practice ? 'Practice rounds don’t change today’s result' : untilMidnight(); $('shareT').textContent = 'Share'; show('finish'); const m = G.m; if (quiet) $('fM').textContent = fmt(m) + ' m'; else { tween(900, p => { $('fM').textContent = fmt(m * out3(p)) + ' m'; }); play.tier(r > 2 ? 0 : 2); if (r === 4) confetti(W * (wide ? .3 : .5), H * .62); } say('You ended in ' + s.name + ' with ' + fmt(m) + ' metres.'); cv.setAttribute('aria-label', 'The bean at its final stop: ' + s.name);
+}
+$('seeResult').onclick = async () => { play.tap(); G = read(); if (!G) return goHome(); await load([...forRegion(G.reg), ...(G.reg === 4 ? ['land_seychelles_gold', 'cloud_a_gold', 'cloud_c_gold', 'cloud_e_gold', 'cloud_f_gold'] : [])]); show(''); await wipe(ending); finish(true); };
+$('practiceHome').onclick = $('again').onclick = () => { if (V.busy) return; show(''); practice(); };
+$('goHome').onclick = () => { if (V.busy) return; play.tap(); show(''); wipe(goHome); };
+$('share').onclick = async () => { const d = new Date(G.day + 'T12:00'), text = 'laaunch now! ' + (G.practice ? 'practice' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) + '\n' + G.a.map(a => TIERS[a.tier].e).join('') + '\n' + fmt(G.m) + ' m · ' + REGIONS[regionAt(G.m)].name + (SHARE_LINK ? '\n' + SHARE_LINK : ''); play.tap();
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text); $('shareT').textContent = 'Copied, paste it anywhere'; say('Result copied'); setTimeout(() => { $('shareT').textContent = 'Share'; }, 2200); } catch (_) { $('copy').hidden = false; const t = $('copyT'); t.value = text; t.focus(); t.select(); } };
+$('copyX').onclick = () => { $('copy').hidden = true; $('share').focus(); };
+
+/* sound button */
+const speaker = on => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18V6L7.5 10z" fill="currentColor"/>' + (on ? '<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>') + '</svg>';
+const drawSnd = () => { $('snd').innerHTML = speaker(S_.on); $('snd').setAttribute('aria-pressed', S_.on); }; drawSnd();
+$('snd').onclick = () => { S_.on = !S_.on; try { localStorage.setItem(KEY + '-sound', S_.on ? 'on' : 'off'); } catch (_) {} if (!S_.on && S_.c) S_.c.suspend().catch(() => {}); drawSnd(); play.tap(); };
+
+/* a new day while the page is open */
+let today = dayKey(); setInterval(() => { if (current === 'finish' && G && !G.practice) $('fN').textContent = untilMidnight(); if (dayKey() !== today && (current === 'home' || current === 'finish')) { today = dayKey(); if (current === 'home') goHome(); } }, 20000);
+
+/* ---------- start ---------- */
+function start(kept) {
+  if (kept && kept.G && kept.G.practice && kept.G.day === dayKey()) G = kept.G;
+  requestAnimationFrame(frame); show('home'); $('slide').hidden = false; knob.disabled = true; const s = read(), r = s && s.phase !== 'done' ? s.reg : 0; V.reg = r; V.pane = s && s.phase !== 'done' ? s.pane : 0; V.bean.wear = REGIONS[r].wear;
+  load(['catapult', 'covers', ...SKYCLOUDS, ...forRegion(0), ...forRegion(r)], p => { if (!ready) $('slideText').textContent = p < 1 ? 'Loading ' + Math.round(p * 100) + '%' : 'Ready'; }).then(() => { ready = true; knob.disabled = false; const g = G; goHome(); if (g && g.practice) { G = g; begin(); } for (let i = 1; i < 5; i++) load(forRegion(i)); load([0, 1, 2, 3, 4].map(i => 'route_' + i)); });
+}
+const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ G: G && G.practice && G.phase !== 'done' ? G : null }));
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+}
+</script>
+</body>
+</html>
