@@ -1,12 +1,12 @@
-import {keyboardLayout} from './keyboard.7698f0c32f0a.js';
-import {characterAppearance} from './character.7698f0c32f0a.js';
-import {createSoundEffects} from './sound.7698f0c32f0a.js';
-import {createAnalytics,newAnalyticsRun,answerProperties,puzzleDate} from './analytics.7698f0c32f0a.js';
-import {analyticsConfig} from './analytics-config.7698f0c32f0a.js';
-import {comparisonModel,modeledPercentile,bellCurveGeometry} from './comparison.7698f0c32f0a.js';
-import {getQuestionSet,getNextQuestionSet} from './question-sets.7698f0c32f0a.js';
-import {questions as standardQuestions, questionSetId as standardQuestionSetId, tierDistance, tierLabel, defaultAllocation, randomAllocation, resultsFor, bands, validateAllocation, boostImpact, flightDistance, routeMilestones, routeTracker, destinationMetres, formatAnswer, parseGuess} from './game.7698f0c32f0a.js';
-import {cupPosition, launchPhysics, loadedAngle, routeProgress, animationTiming, boostVisual} from './physics.7698f0c32f0a.js';
+import {keyboardLayout} from './keyboard.e02868014b72.js';
+import {characterAppearance} from './character.e02868014b72.js';
+import {createSoundEffects} from './sound.e02868014b72.js';
+import {createAnalytics,newAnalyticsRun,answerProperties,puzzleDate} from './analytics.e02868014b72.js';
+import {analyticsConfig} from './analytics-config.e02868014b72.js';
+import {comparisonModel,modeledPercentile,bellCurveGeometry} from './comparison.e02868014b72.js';
+import {getQuestionSet,getNextQuestionSet} from './question-sets.e02868014b72.js';
+import {questions as standardQuestions, questionSetId as standardQuestionSetId, tierDistance, tierLabel, defaultAllocation, randomAllocation, resultsFor, bands, validateAllocation, boostImpact, flightDistance, routeMilestones, routeTracker, destinationMetres, formatAnswer, parseGuess} from './game.e02868014b72.js';
+import {cupPosition, launchPhysics, loadedAngle, routeProgress, animationTiming, boostVisual} from './physics.e02868014b72.js';
 const $=id=>document.getElementById(id), fmt=n=>n===null?'—':n.toLocaleString('en-US');
 const sound=createSoundEffects();
 const analytics=createAnalytics({config:analyticsConfig});
@@ -39,8 +39,8 @@ document.addEventListener('click',e=>{if(audibleClicks.has(e))sound.click();});
 document.addEventListener('submit',()=>sound.unlock(),true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.stopAll();});
 window.addEventListener('pagehide',()=>sound.stopAll());
-const v1Route=location.pathname.startsWith('/v1/');
-const publicGame=v1Route||/^\/launchnow(?:\/|$)/.test(location.pathname);
+const publicGame=/^\/(?:launchnow(?:\/v1)?|v1)(?:\/|$)/.test(location.pathname);
+const v1Home='/launchnow/v1/';
 const rising=publicGame||location.pathname.includes('/rising-difficulty');
 let lastSet='1',nextSetId='1';
 try{
@@ -532,7 +532,7 @@ function finish(){
 $('restart').addEventListener('click',()=>{track('replay_requested');analyticsRun=null;answers=[];started=false;resumeRun=null;allocation=defaultAllocation();questionDeadline=0;deadlineIndex=-1;save();render();window.scrollTo({top:0,behavior:'instant'});});
 $('share').addEventListener('click',async()=>{
   const text=`${rising?'laaunch now':`Launcher · ${mode==='pre-boost'?'pre-boost':'single boost'}`}\n${fmt(total())} m\n\n${runResults().map(r=>r.timedOut?'⏱️':r.emoji).join('')}`;
-  const gameLink=v1Route?new URL('/v1/',location.origin).href:'https://www.sushilathreya.com/launchnow/';
+  const gameLink=new URL(v1Home,location.origin).href;
   const sharedText=publicGame?`${text}\n${gameLink}`:text;
   try{await navigator.clipboard.writeText(sharedText);track('result_copied',{distance_m:total()});$('share').textContent='Copied!';}catch{track('result_copy_failed');$('share-text')?.remove();const area=document.createElement('textarea');area.id='share-text';area.value=sharedText;area.readOnly=true;area.style.cssText='width:100%;margin-top:12px;height:160px';$('share').after(area);area.select();$('share').textContent='Select and copy your result below';}
 });
@@ -541,7 +541,7 @@ $('rules').addEventListener('click',e=>{if(e.target===$('rules')){const r=$('rul
 if(rising){
   document.querySelector('.wordmark').innerHTML=`laaunch now${vehicleIcon(1)}`;document.querySelector('.wordmark').setAttribute('aria-label','laaunch now home');
 }
-if(publicGame)document.querySelector('.wordmark').href=v1Route?'/v1/':'/launchnow/';
+if(publicGame)document.querySelector('.wordmark').href=v1Home;
 const privacy=document.createElement('details');privacy.className='sound-credits';
 privacy.innerHTML='<summary>Game analytics</summary><p>We measure answers, boost choices and game progress using a random browser ID. No names, emails or session recordings are collected.</p><label class="analytics-choice"><input type="checkbox" id="analytics-enabled"> Allow game analytics</label>';
 $('got-it').before(privacy);$('analytics-enabled').checked=!analytics.optedOut;

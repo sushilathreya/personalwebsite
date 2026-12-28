@@ -2,10 +2,10 @@
 // See assets/sfx/CREDITS.md for sources, licenses and edits.
 // One lazily unlocked context; every source has a bounded lifetime and cleanup.
 const sampleURLs={
-  wind:new URL('./assets/sfx/wind.7698f0c32f0a.mp3',import.meta.url),gust:new URL('./assets/sfx/gust.7698f0c32f0a.mp3',import.meta.url),
-  tension:new URL('./assets/sfx/tension.7698f0c32f0a.mp3',import.meta.url),release:new URL('./assets/sfx/release.7698f0c32f0a.mp3',import.meta.url),
-  whoosh:new URL('./assets/sfx/whoosh.7698f0c32f0a.mp3',import.meta.url),landing:new URL('./assets/sfx/landing.7698f0c32f0a.mp3',import.meta.url),
-  splat:new URL('./assets/sfx/splat.7698f0c32f0a.mp3',import.meta.url),oof:new URL('./assets/sfx/oof.7698f0c32f0a.mp3',import.meta.url),sputter:new URL('./assets/sfx/sputter.7698f0c32f0a.mp3',import.meta.url)
+  wind:new URL('./assets/sfx/wind.e02868014b72.mp3',import.meta.url),gust:new URL('./assets/sfx/gust.e02868014b72.mp3',import.meta.url),
+  tension:new URL('./assets/sfx/tension.e02868014b72.mp3',import.meta.url),release:new URL('./assets/sfx/release.e02868014b72.mp3',import.meta.url),
+  whoosh:new URL('./assets/sfx/whoosh.e02868014b72.mp3',import.meta.url),landing:new URL('./assets/sfx/landing.e02868014b72.mp3',import.meta.url),
+  splat:new URL('./assets/sfx/splat.e02868014b72.mp3',import.meta.url),oof:new URL('./assets/sfx/oof.e02868014b72.mp3',import.meta.url),sputter:new URL('./assets/sfx/sputter.e02868014b72.mp3',import.meta.url)
 };
 async function loadAudioSample(url,context){
   const response=await fetch(url);if(!response.ok)throw new Error('Sound unavailable');

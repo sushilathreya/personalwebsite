@@ -1,4 +1,4 @@
-import {tierDistance,maximumRunDistance} from './game.7698f0c32f0a.js';
+import {tierDistance,maximumRunDistance} from './game.e02868014b72.js';
 
 // Explicit design assumptions, not measured player performance. Columns are
 // exact / very close / decent / off target / plop; rows are question difficulty.

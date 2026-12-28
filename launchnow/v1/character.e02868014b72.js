@@ -1,4 +1,4 @@
-import {routeMilestones} from './game.7698f0c32f0a.js';
+import {routeMilestones} from './game.e02868014b72.js';
 const outfits=['parka','jacket','tshirt','sunhat','beach'];
 const moods=['freezing','chilly','content','happy','delighted'];
 export function characterAppearance(metres,{plop=false}={}){

@@ -1,4 +1,4 @@
-import {risingQuestions, risingQuestionSetId} from './game.7698f0c32f0a.js';
+import {risingQuestions, risingQuestionSetId} from './game.e02868014b72.js';
 
 const labels=['Easy','Moderate','Tricky','Hard','Obscure'];
 const rewards=[800,900,1000,1100,1200];
